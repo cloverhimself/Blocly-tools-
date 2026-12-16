@@ -177,19 +177,19 @@ export function Home() {
   const isSearching = q.length > 0;
 
   return (
-    <div className="w-full min-h-screen bg-white text-[#0A0A0A] font-sans flex flex-col">
+    <div className="w-full min-h-screen btools-page-bg text-[#0A0A0A] font-sans flex flex-col">
       <TopNav />
 
       <main className="flex-1">
-        <div className="bg-[linear-gradient(135deg,#0B5CFF_0%,#3B82F6_42%,#EAF2FF_100%)] text-white">
+        <div className="bg-transparent text-[#0A0A0A]">
           <div className="max-w-7xl mx-auto px-5 py-12 md:py-16">
           <h1 className="m-0 font-bold text-4xl md:text-6xl leading-[1.02] tracking-[-0.035em] max-w-[20ch]">
             {t("heroA")}{" "}
-            <span className="text-white/80">
+            <span className="text-[#146BFF]">
               {t("heroB")}
             </span>
           </h1>
-          <p className="mt-6 text-[17px] md:text-[18px] leading-[1.7] text-white/78 max-w-[54ch]">
+          <p className="mt-6 text-[17px] md:text-[18px] leading-[1.7] text-[#53657A] max-w-[54ch]">
             {t("heroSub")}
           </p>
 
