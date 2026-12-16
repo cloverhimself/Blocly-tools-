@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 560" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#071A3B"/>
+      <stop offset=".46" stop-color="#0B5CFF"/>
+      <stop offset="1" stop-color="#D9E8FF"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="0" cy="0" r="1" gradientTransform="translate(1180 160) rotate(146) scale(420 300)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="0" cy="0" r="1" gradientTransform="translate(340 430) rotate(-24) scale(500 270)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#82B5FF" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#82B5FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="560" rx="44" fill="url(#bg)"/>
+  <rect width="1600" height="560" rx="44" fill="url(#orb1)"/>
+  <rect width="1600" height="560" rx="44" fill="url(#orb2)"/>
+  <path d="M-80 470C250 330 420 620 760 455C1040 320 1210 185 1690 260" stroke="white" stroke-opacity=".18" stroke-width="2"/>
+  <path d="M-60 505C290 360 500 650 820 480C1120 320 1310 230 1690 315" stroke="white" stroke-opacity=".1" stroke-width="2"/>
+  <circle cx="1290" cy="155" r="108" fill="white" fill-opacity=".08"/>
+  <circle cx="1290" cy="155" r="58" fill="white" fill-opacity=".08"/>
+  <rect x="148" y="120" width="250" height="250" rx="54" fill="white" fill-opacity=".08" stroke="white" stroke-opacity=".12"/>
+  <path d="M242 177h62c42 0 70 26 70 62 0 24-12 43-34 53 25 10 39 30 39 57 0 37-30 64-74 64h-63V177Z" fill="white" fill-opacity=".88"/>
+  <path d="M185 177h42v96h-42zM185 317h42v96h-42z" fill="#071A3B" fill-opacity=".82"/>
+</svg>
