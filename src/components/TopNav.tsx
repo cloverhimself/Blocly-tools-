@@ -52,21 +52,23 @@ export function TopNav() {
 
   return (
     <>
-      <header className="w-full border-b border-[#E5E7EB] bg-white">
-        <div className="max-w-7xl mx-auto px-5 h-[68px] flex items-center justify-between gap-3.5">
-          <a href="/" className="flex items-center gap-2.5 text-[#111111]">
-            <img src="/logo.svg" alt="Blocly" className="w-[26px] h-[26px] object-contain block flex-none" />
-            <span className="font-bold text-[18px] tracking-[-0.02em]">BTools</span>
+      <header className="w-full sticky top-0 z-40 border-b border-white/70 bg-white/82 backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto px-5 h-[72px] flex items-center justify-between gap-3.5">
+          <a href="/" className="flex items-center gap-3 text-[#0A0A0A]">
+            <span className="w-10 h-10 rounded-2xl bg-[linear-gradient(145deg,#EAF2FF_0%,#FFFFFF_58%,#D9E8FF_100%)] border border-[#DCE7F7] flex items-center justify-center shadow-[0_8px_24px_rgba(20,107,255,0.08)]">
+              <img src="/logo.svg" alt="BTools" className="w-[26px] h-[26px] object-contain block flex-none" />
+            </span>
+            <span className="font-bold text-[19px] tracking-[-0.03em]">BTools</span>
           </a>
-          <nav className="flex items-center gap-3 sm:gap-4">
+          <nav className="flex items-center gap-2 sm:gap-2.5">
             <a
               href="/"
-              className="hidden md:block text-[#111111] text-[14.5px] font-semibold border-b-2 border-transparent pb-[1px] hover:border-[#146BFF]"
+              className="hidden md:flex min-h-[42px] items-center px-3.5 rounded-xl text-[#111111] text-[14.5px] font-semibold hover:bg-[#EEF5FF] hover:text-[#146BFF] transition-colors"
             >
               {t("navTools")}
             </a>
 
-            <label className="flex items-center gap-1.5 text-[#111111] cursor-pointer" title="Language">
+            <label className="flex min-h-[42px] items-center gap-1.5 text-[#111111] cursor-pointer px-3 rounded-xl hover:bg-[#F8FAFC] transition-colors" title="Language">
               <Globe className="w-[15px] h-[15px]" />
               <select
                 value={lang}
@@ -84,7 +86,7 @@ export function TopNav() {
 
             <button
               onClick={handleShare}
-              className="flex items-center gap-1.5 text-[#111111] text-[14px] sm:text-[14.5px] font-semibold px-1 py-1.5 hover:text-[#146BFF] transition-colors cursor-pointer"
+              className="flex min-h-[42px] items-center gap-1.5 text-[#111111] text-[14px] sm:text-[14.5px] font-semibold px-3 rounded-xl hover:bg-[#F8FAFC] hover:text-[#146BFF] transition-colors cursor-pointer"
               title={t("navShare")}
             >
               <Share2 className="w-[15px] h-[15px]" />
@@ -93,7 +95,7 @@ export function TopNav() {
 
             <button
               onClick={() => setShowInstallGuide(true)}
-              className="flex items-center gap-1.5 text-[#111111] text-[14px] sm:text-[14.5px] font-semibold px-1 py-1.5 hover:text-[#146BFF] transition-colors cursor-pointer"
+              className="flex min-h-[42px] items-center gap-1.5 text-[#111111] text-[14px] sm:text-[14.5px] font-semibold px-3 rounded-xl hover:bg-[#F8FAFC] hover:text-[#146BFF] transition-colors cursor-pointer"
               title={t("navGuide")}
             >
               <Info className="w-[15px] h-[15px]" />
@@ -102,7 +104,7 @@ export function TopNav() {
 
             <button
               onClick={handleInstallClick}
-              className="flex items-center gap-1.5 text-[#111111] text-[14px] sm:text-[14.5px] font-semibold border border-[#E5E7EB] bg-[#FFD400] rounded-sm px-2.5 sm:px-3 py-1.5 hover:bg-[#111111] hover:text-[#146BFF] transition-colors cursor-pointer"
+              className="flex min-h-[42px] items-center gap-1.5 text-white text-[14px] sm:text-[14.5px] font-semibold border border-[#146BFF] bg-[#146BFF] rounded-xl px-3.5 hover:bg-[#0A0A0A] hover:border-[#0A0A0A] transition-colors cursor-pointer shadow-[0_8px_20px_rgba(20,107,255,0.18)]"
             >
               <Download className="w-[14px] h-[14px]" />
               <span className="hidden sm:inline">{t("navInstall")}</span>
@@ -114,7 +116,7 @@ export function TopNav() {
               rel="noopener noreferrer"
               aria-label="Follow on X"
               title="Follow on X"
-              className="flex items-center justify-center text-[#111111] border border-[#E5E7EB] rounded-lg w-[34px] h-[31px] sm:w-auto sm:px-3 sm:py-1.5 gap-2 hover:bg-[#EEF5FF] transition-colors"
+              className="flex min-h-[42px] items-center justify-center text-[#111111] border border-[#E5E7EB] rounded-xl w-[42px] sm:w-auto sm:px-3.5 gap-2 hover:bg-[#EEF5FF] transition-colors"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true" className="w-[14px] h-[14px] fill-current">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -130,13 +132,13 @@ export function TopNav() {
           <div className="bg-white border border-[#E5E7EB] max-w-xl w-full rounded-2xl shadow-[0_24px_80px_rgba(15,23,42,0.16)] flex flex-col max-h-[90vh]">
              <div className="flex items-center justify-between p-4 border-b border-[#E5E7EB]">
                 <h2 className="font-bold text-lg text-[#111111]">Install Guide</h2>
-                <button onClick={() => setShowInstallGuide(false)} className="p-1.5 hover:bg-[#FFD400] border border-transparent hover:border-[#E5E7EB] rounded-lg transition-colors text-[#111111]">
+                <button onClick={() => setShowInstallGuide(false)} className="p-1.5 hover:bg-[#EEF5FF] border border-transparent hover:border-[#E5E7EB] rounded-lg transition-colors text-[#111111]">
                    <X className="w-5 h-5"/>
                 </button>
              </div>
              <div className="p-6 overflow-y-auto space-y-6">
                 <p className="text-[14px] text-[#111111]/80 leading-relaxed font-medium">
-                   Blocly Tools is a Progressive Web App (PWA). You can install it on your device for a native app experience, an app drawer icon, and offline access without needing an App Store.
+                   BTools is a Progressive Web App (PWA). You can install it on your device for a native app experience, an app drawer icon, and offline access without needing an App Store.
                 </p>
 
                 <div className="space-y-3 bg-white p-4 border border-[#E5E7EB]/10 rounded-sm">
@@ -157,7 +159,7 @@ export function TopNav() {
                    <ul className="text-[14px] space-y-2 list-disc pl-5 text-[#111111]/70 leading-relaxed">
                       <li>Tap the three dots menu (<strong>&vellip;</strong>) in the top right corner.</li>
                       <li>Scroll down and tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</li>
-                      <li>Confirm the prompt. Blocly will be installed straight to your device app drawer and home screen like a normal mobile app.</li>
+                      <li>Confirm the prompt. BTools will be installed straight to your device app drawer and home screen like a normal mobile app.</li>
                    </ul>
                 </div>
 
