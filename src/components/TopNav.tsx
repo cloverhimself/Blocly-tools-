@@ -1,4 +1,4 @@
-import { Download, Share2, Info, X, Monitor, Smartphone, Apple, Globe } from "lucide-react";
+import { Download, Info, X, Monitor, Smartphone, Apple, Globe } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useI18n, LANGS } from "../lib/i18n";
 
@@ -12,166 +12,117 @@ export function TopNav() {
       e.preventDefault();
       setDeferredPrompt(e);
     };
-
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-
-    return () => {
-      window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-    };
+    return () => window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
   }, []);
 
   const handleInstallClick = async () => {
     if (deferredPrompt) {
       deferredPrompt.prompt();
       const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === "accepted") {
-        setDeferredPrompt(null);
-      }
+      if (outcome === "accepted") setDeferredPrompt(null);
     } else {
       setShowInstallGuide(true);
     }
   };
 
-  const handleShare = async () => {
-    const shareData = {
-      title: 'Blocly Tools',
-      text: 'A unified digital toolkit for developers and creators.',
-      url: window.location.origin,
-    };
-    if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
-      try {
-        await navigator.share(shareData);
-      } catch (err) {
-        // user cancelled or error
-      }
-    } else {
-      navigator.clipboard.writeText(window.location.origin);
-      alert('Link copied to clipboard!');
-    }
-  };
-
   return (
     <>
-      <header className="w-full sticky top-0 z-40 border-b border-[#E6EEF8]/80 bg-white/88 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-5 h-[60px] flex items-center justify-between gap-4">
-          <a href="/" className="text-[#0A0A0A] font-semibold text-[17px] tracking-[-0.025em]">
+      <header className="sticky top-0 z-40 w-full px-4 pt-3 pointer-events-none">
+        <nav className="pointer-events-auto mx-auto w-fit max-w-full min-h-[44px] rounded-full border border-[#DCE6F3] bg-white/88 backdrop-blur-xl shadow-[0_10px_35px_rgba(15,23,42,0.07)] flex items-center gap-1 px-1.5">
+          <a
+            href="/"
+            className="min-h-[36px] flex items-center px-3 text-[14.5px] font-semibold tracking-[-0.02em] text-[#0A0A0A] rounded-full hover:bg-[#F4F8FC] transition-colors"
+          >
             BTools
           </a>
-          <nav className="flex items-center gap-1.5 sm:gap-2">
-            <a
-              href="/"
-              className="hidden md:flex min-h-[36px] items-center px-2.5 rounded-lg text-[#111111] text-[14.5px] font-semibold hover:bg-[#EEF5FF] hover:text-[#146BFF] transition-colors"
-            >
-              {t("navTools")}
-            </a>
 
-            <label className="flex min-h-[36px] items-center gap-1.5 text-[#111111] cursor-pointer px-2.5 rounded-lg hover:bg-[#F8FAFC] transition-colors" title="Language">
-              <Globe className="w-[15px] h-[15px]" />
-              <select
-                value={lang}
-                onChange={(e) => setLang(e.target.value as any)}
-                aria-label="Language"
-                className="bg-transparent text-[14px] sm:text-[14.5px] font-semibold cursor-pointer focus:outline-none hover:text-[#146BFF] appearance-none"
-              >
-                {LANGS.map((l) => (
-                  <option key={l.code} value={l.code}>
-                    {l.label}
-                  </option>
-                ))}
-              </select>
-            </label>
+          <span className="w-px h-5 bg-[#DFE7F0]" />
 
-            <button
-              onClick={handleShare}
-              className="flex min-h-[36px] items-center gap-1.5 text-[#111111] text-[14px] sm:text-[14.5px] font-semibold px-2.5 rounded-lg hover:bg-[#F8FAFC] hover:text-[#146BFF] transition-colors cursor-pointer"
-              title={t("navShare")}
-            >
-              <Share2 className="w-[15px] h-[15px]" />
-              <span className="hidden lg:inline">{t("navShare")}</span>
-            </button>
+          <a
+            href="/"
+            className="hidden sm:flex min-h-[36px] items-center px-3 rounded-full text-[14px] font-medium text-[#35485B] hover:bg-[#F4F8FC] hover:text-[#146BFF] transition-colors"
+          >
+            {t("navTools")}
+          </a>
 
-            <button
-              onClick={() => setShowInstallGuide(true)}
-              className="flex min-h-[36px] items-center gap-1.5 text-[#111111] text-[14px] sm:text-[14.5px] font-semibold px-2.5 rounded-lg hover:bg-[#F8FAFC] hover:text-[#146BFF] transition-colors cursor-pointer"
-              title={t("navGuide")}
+          <label
+            className="min-h-[36px] flex items-center gap-1.5 px-2.5 rounded-full text-[#35485B] hover:bg-[#F4F8FC] transition-colors cursor-pointer"
+            title="Language"
+          >
+            <Globe className="w-4 h-4" />
+            <select
+              value={lang}
+              onChange={(e) => setLang(e.target.value as any)}
+              aria-label="Language"
+              className="bg-transparent text-[13.5px] font-medium cursor-pointer focus:outline-none appearance-none"
             >
-              <Info className="w-[15px] h-[15px]" />
-              <span className="hidden lg:inline">{t("navGuide")}</span>
-            </button>
+              {LANGS.map((l) => (
+                <option key={l.code} value={l.code}>{l.label}</option>
+              ))}
+            </select>
+          </label>
 
-            <button
-              onClick={handleInstallClick}
-              className="flex min-h-[36px] items-center gap-1.5 text-white text-[14px] sm:text-[14.5px] font-semibold border border-[#D8E5F7] bg-white text-[#0A0A0A] rounded-lg px-2.5 hover:bg-[#EEF5FF] hover:border-[#BFD2F0] hover:text-[#146BFF] transition-colors cursor-pointer shadow-none"
-            >
-              <Download className="w-[14px] h-[14px]" />
-              <span className="hidden sm:inline">{t("navInstall")}</span>
-            </button>
+          <button
+            onClick={() => setShowInstallGuide(true)}
+            className="w-9 h-9 min-h-0 rounded-full flex items-center justify-center text-[#35485B] hover:bg-[#F4F8FC] hover:text-[#146BFF] transition-colors"
+            aria-label={t("navGuide")}
+            title={t("navGuide")}
+          >
+            <Info className="w-4 h-4" />
+          </button>
 
-            <a
-              href="https://x.com/clover_himself"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Follow on X"
-              title="Follow on X"
-              className="flex min-h-[36px] items-center justify-center text-[#111111] border border-[#E5E7EB] rounded-lg w-[42px] sm:w-auto sm:px-2.5 gap-2 hover:bg-[#EEF5FF] transition-colors"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true" className="w-[14px] h-[14px] fill-current">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-              </svg>
-              <span className="hidden sm:inline text-[14px] sm:text-[14.5px] font-semibold">Follow</span>
-            </a>
-          </nav>
-        </div>
+          <button
+            onClick={handleInstallClick}
+            className="min-h-[36px] flex items-center gap-1.5 px-3 rounded-full bg-[#146BFF] text-white text-[13.5px] font-semibold hover:bg-[#0A0A0A] transition-colors"
+          >
+            <Download className="w-4 h-4" />
+            <span className="hidden sm:inline">{t("navInstall")}</span>
+          </button>
+        </nav>
       </header>
 
       {showInstallGuide && (
-        <div className="fixed inset-0 bg-[#111111]/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-[#111111]/35 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white border border-[#E5E7EB] max-w-xl w-full rounded-2xl shadow-[0_24px_80px_rgba(15,23,42,0.16)] flex flex-col max-h-[90vh]">
-             <div className="flex items-center justify-between p-4 border-b border-[#E5E7EB]">
-                <h2 className="font-bold text-lg text-[#111111]">Install Guide</h2>
-                <button onClick={() => setShowInstallGuide(false)} className="p-1.5 hover:bg-[#EEF5FF] border border-transparent hover:border-[#E5E7EB] rounded-lg transition-colors text-[#111111]">
-                   <X className="w-5 h-5"/>
-                </button>
-             </div>
-             <div className="p-6 overflow-y-auto space-y-6">
-                <p className="text-[14px] text-[#111111]/80 leading-relaxed font-medium">
-                   BTools is a Progressive Web App (PWA). You can install it on your device for a native app experience, an app drawer icon, and offline access without needing an App Store.
+            <div className="flex items-center justify-between p-4 border-b border-[#E5E7EB]">
+              <h2 className="font-bold text-lg text-[#111111]">Install Guide</h2>
+              <button onClick={() => setShowInstallGuide(false)} className="w-9 h-9 min-h-0 hover:bg-[#EEF5FF] rounded-full transition-colors text-[#111111]">
+                <X className="w-5 h-5 mx-auto"/>
+              </button>
+            </div>
+            <div className="p-6 overflow-y-auto space-y-6">
+              <p className="text-[14px] text-[#111111]/80 leading-relaxed font-medium">
+                BTools is a Progressive Web App. You can install it for a more app-like experience and quick access from your device.
+              </p>
+
+              <div className="space-y-3 bg-[#F8FAFC] p-4 border border-[#E5E7EB] rounded-xl">
+                <h3 className="font-bold flex items-center gap-2 text-[#111111]">
+                  <Monitor className="w-[18px] h-[18px]"/> Desktop
+                </h3>
+                <p className="m-0 text-[14px] leading-relaxed text-[#111111]/70">
+                  Use the Install button above or the install icon in Chrome or Edge's address bar.
                 </p>
+              </div>
 
-                <div className="space-y-3 bg-white p-4 border border-[#E5E7EB]/10 rounded-sm">
-                   <h3 className="font-bold flex items-center gap-2 text-[#111111]">
-                     <Monitor className="w-[18px] h-[18px]"/> Desktop (Chrome / Edge)
-                   </h3>
-                   <ul className="text-[14px] space-y-2 list-disc pl-5 text-[#111111]/70 leading-relaxed">
-                      <li>Click the <strong>"Install App"</strong> button in the top navigation above.</li>
-                      <li>Alternatively, look for the install icon (a monitor with a downward arrow &#10515;) in the right side of your browser's address bar.</li>
-                      <li>Click it and select "Install". The app will open in its own window and appear in your operating system's application menu.</li>
-                   </ul>
-                </div>
+              <div className="space-y-3 bg-[#F8FAFC] p-4 border border-[#E5E7EB] rounded-xl">
+                <h3 className="font-bold flex items-center gap-2 text-[#111111]">
+                  <Smartphone className="w-[18px] h-[18px]"/> Android
+                </h3>
+                <p className="m-0 text-[14px] leading-relaxed text-[#111111]/70">
+                  Open the browser menu and choose Install app or Add to Home screen.
+                </p>
+              </div>
 
-                <div className="space-y-3 bg-white p-4 border border-[#E5E7EB]/10 rounded-sm">
-                   <h3 className="font-bold flex items-center gap-2 text-[#111111]">
-                     <Smartphone className="w-[18px] h-[18px]"/> Android (Chrome)
-                   </h3>
-                   <ul className="text-[14px] space-y-2 list-disc pl-5 text-[#111111]/70 leading-relaxed">
-                      <li>Tap the three dots menu (<strong>&vellip;</strong>) in the top right corner.</li>
-                      <li>Scroll down and tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</li>
-                      <li>Confirm the prompt. BTools will be installed straight to your device app drawer and home screen like a normal mobile app.</li>
-                   </ul>
-                </div>
-
-                <div className="space-y-3 bg-white p-4 border border-[#E5E7EB]/10 rounded-sm">
-                   <h3 className="font-bold flex items-center gap-2 text-[#111111]">
-                     <Apple className="w-[18px] h-[18px]"/> iOS (Safari)
-                   </h3>
-                   <ul className="text-[14px] space-y-2 list-disc pl-5 text-[#111111]/70 leading-relaxed">
-                      <li>Open this site in Safari (Apple does not support installation from Chrome/Firefox on iOS).</li>
-                      <li>Tap the <strong>Share</strong> button (square with an up arrow) at the bottom of the screen.</li>
-                      <li>Scroll down and tap <strong>"Add to Home Screen" <span className="text-xl inline-block align-middle leading-none">+</span></strong>.</li>
-                      <li>Tap <strong>Add</strong> in the top right. The app will behave like a standalone native app.</li>
-                   </ul>
-                </div>
-             </div>
+              <div className="space-y-3 bg-[#F8FAFC] p-4 border border-[#E5E7EB] rounded-xl">
+                <h3 className="font-bold flex items-center gap-2 text-[#111111]">
+                  <Apple className="w-[18px] h-[18px]"/> iPhone / iPad
+                </h3>
+                <p className="m-0 text-[14px] leading-relaxed text-[#111111]/70">
+                  In Safari, tap Share and choose Add to Home Screen.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       )}
