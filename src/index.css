@@ -211,3 +211,18 @@ textarea:focus-visible {
   border-right-color: transparent;
   animation: btools-orbit .7s linear infinite;
 }
+
+
+/* Site-wide atmosphere */
+body {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(20,107,255,.11), transparent 28%),
+    radial-gradient(circle at 88% 18%, rgba(110,168,255,.10), transparent 26%),
+    linear-gradient(180deg, #ffffff 0%, #f7fbff 48%, #eef5ff 100%);
+  background-attachment: fixed;
+}
+
+.btools-page-bg {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.90) 0%, rgba(246,250,255,.94) 100%);
+}
