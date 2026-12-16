@@ -10,7 +10,7 @@ export function DownloadButton({
   return (
     <button 
       onClick={onDownload}
-      className="flex items-center justify-center gap-2.5 w-full p-4 bg-[#FFD400] text-[#111111] border border-[#111111] rounded-sm font-sans font-bold text-[15.5px] cursor-pointer transition-colors duration-100 hover:bg-[#111111] hover:text-[#FFD400]"
+      className="flex items-center justify-center gap-2.5 w-full min-h-[50px] px-5 py-3.5 bg-[#146BFF] text-white border border-[#146BFF] rounded-xl font-sans font-semibold text-[16px] cursor-pointer transition-all duration-200 hover:bg-[#0A0A0A] hover:border-[#0A0A0A] focus-visible:ring-4 focus-visible:ring-[#146BFF]/15"
     >
       <Download className="w-[18px] h-[18px]" strokeWidth={2} />
       <span>{label}</span>
