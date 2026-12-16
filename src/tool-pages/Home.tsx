@@ -181,7 +181,7 @@ export function Home() {
       <TopNav />
 
       <main className="flex-1">
-        <div className="bg-[#0B5CFF] text-white">
+        <div className="bg-[linear-gradient(135deg,#0B5CFF_0%,#3B82F6_42%,#EAF2FF_100%)] text-white">
           <div className="max-w-7xl mx-auto px-5 py-12 md:py-16">
           <h1 className="m-0 font-bold text-4xl md:text-6xl leading-[1.02] tracking-[-0.035em] max-w-[20ch]">
             {t("heroA")}{" "}
