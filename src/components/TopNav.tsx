@@ -55,7 +55,7 @@ export function TopNav() {
       <header className="w-full border-b border-[#E5E7EB] bg-white">
         <div className="max-w-7xl mx-auto px-5 h-[62px] flex items-center justify-between gap-3.5">
           <a href="/" className="flex items-center gap-2.5 text-[#111111]">
-            <img src="/btools-logo.png" alt="Blocly" className="w-[26px] h-[26px] object-contain block flex-none" />
+            <img src="/logo.svg" alt="Blocly" className="w-[26px] h-[26px] object-contain block flex-none" />
             <span className="font-semibold text-[17px] tracking-[-0.02em]">BTools</span>
           </a>
           <nav className="flex items-center gap-3 sm:gap-4">
