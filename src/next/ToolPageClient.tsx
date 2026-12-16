@@ -94,6 +94,44 @@ const toolComponents = {
       default: () => <m.FileConversionTool title="Excel to CSV" type="excel-csv" />,
     }))
   ),
+  "excel-pdf": page(() => import("../tool-pages/ExcelToPdfTool"), "ExcelToPdfTool"),
+  "pdf-page-numbers": lazy(() =>
+    import("../tool-pages/PdfOfficeTool").then((m) => ({
+      default: () => <m.PdfOfficeTool mode="page-numbers" />,
+    }))
+  ),
+  "watermark-pdf": lazy(() =>
+    import("../tool-pages/PdfOfficeTool").then((m) => ({
+      default: () => <m.PdfOfficeTool mode="watermark" />,
+    }))
+  ),
+  "sign-pdf": page(() => import("../tool-pages/SignPdfTool"), "SignPdfTool"),
+  receipt: lazy(() =>
+    import("../tool-pages/OfficeTemplateTool").then((m) => ({
+      default: () => <m.OfficeTemplateTool mode="receipt" />,
+    }))
+  ),
+  quotation: lazy(() =>
+    import("../tool-pages/OfficeTemplateTool").then((m) => ({
+      default: () => <m.OfficeTemplateTool mode="quotation" />,
+    }))
+  ),
+  letterhead: lazy(() =>
+    import("../tool-pages/OfficeTemplateTool").then((m) => ({
+      default: () => <m.OfficeTemplateTool mode="letterhead" />,
+    }))
+  ),
+  "meeting-minutes": lazy(() =>
+    import("../tool-pages/OfficeTemplateTool").then((m) => ({
+      default: () => <m.OfficeTemplateTool mode="meeting-minutes" />,
+    }))
+  ),
+  "email-signature": lazy(() =>
+    import("../tool-pages/OfficeTemplateTool").then((m) => ({
+      default: () => <m.OfficeTemplateTool mode="email-signature" />,
+    }))
+  ),
+  "working-days": page(() => import("../tool-pages/WorkingDaysTool"), "WorkingDaysTool"),
 } satisfies Record<ToolComponentSlug, ComponentType>;
 
 function PageFallback() {
