@@ -52,23 +52,20 @@ export function TopNav() {
 
   return (
     <>
-      <header className="w-full sticky top-0 z-40 border-b border-white/70 bg-white/82 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-5 h-[72px] flex items-center justify-between gap-3.5">
-          <a href="/" className="flex items-center gap-3 text-[#0A0A0A]">
-            <span className="w-10 h-10 rounded-2xl bg-[linear-gradient(145deg,#EAF2FF_0%,#FFFFFF_58%,#D9E8FF_100%)] border border-[#DCE7F7] flex items-center justify-center shadow-[0_8px_24px_rgba(20,107,255,0.08)]">
-              <img src="/logo.svg" alt="BTools" className="w-[26px] h-[26px] object-contain block flex-none" />
-            </span>
-            <span className="font-bold text-[19px] tracking-[-0.03em]">BTools</span>
+      <header className="w-full sticky top-0 z-40 border-b border-[#E6EEF8]/80 bg-white/88 backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto px-5 h-[60px] flex items-center justify-between gap-4">
+          <a href="/" className="text-[#0A0A0A] font-semibold text-[17px] tracking-[-0.025em]">
+            BTools
           </a>
-          <nav className="flex items-center gap-2 sm:gap-2.5">
+          <nav className="flex items-center gap-1.5 sm:gap-2">
             <a
               href="/"
-              className="hidden md:flex min-h-[42px] items-center px-3.5 rounded-xl text-[#111111] text-[14.5px] font-semibold hover:bg-[#EEF5FF] hover:text-[#146BFF] transition-colors"
+              className="hidden md:flex min-h-[36px] items-center px-2.5 rounded-lg text-[#111111] text-[14.5px] font-semibold hover:bg-[#EEF5FF] hover:text-[#146BFF] transition-colors"
             >
               {t("navTools")}
             </a>
 
-            <label className="flex min-h-[42px] items-center gap-1.5 text-[#111111] cursor-pointer px-3 rounded-xl hover:bg-[#F8FAFC] transition-colors" title="Language">
+            <label className="flex min-h-[36px] items-center gap-1.5 text-[#111111] cursor-pointer px-2.5 rounded-lg hover:bg-[#F8FAFC] transition-colors" title="Language">
               <Globe className="w-[15px] h-[15px]" />
               <select
                 value={lang}
@@ -86,7 +83,7 @@ export function TopNav() {
 
             <button
               onClick={handleShare}
-              className="flex min-h-[42px] items-center gap-1.5 text-[#111111] text-[14px] sm:text-[14.5px] font-semibold px-3 rounded-xl hover:bg-[#F8FAFC] hover:text-[#146BFF] transition-colors cursor-pointer"
+              className="flex min-h-[36px] items-center gap-1.5 text-[#111111] text-[14px] sm:text-[14.5px] font-semibold px-2.5 rounded-lg hover:bg-[#F8FAFC] hover:text-[#146BFF] transition-colors cursor-pointer"
               title={t("navShare")}
             >
               <Share2 className="w-[15px] h-[15px]" />
@@ -95,7 +92,7 @@ export function TopNav() {
 
             <button
               onClick={() => setShowInstallGuide(true)}
-              className="flex min-h-[42px] items-center gap-1.5 text-[#111111] text-[14px] sm:text-[14.5px] font-semibold px-3 rounded-xl hover:bg-[#F8FAFC] hover:text-[#146BFF] transition-colors cursor-pointer"
+              className="flex min-h-[36px] items-center gap-1.5 text-[#111111] text-[14px] sm:text-[14.5px] font-semibold px-2.5 rounded-lg hover:bg-[#F8FAFC] hover:text-[#146BFF] transition-colors cursor-pointer"
               title={t("navGuide")}
             >
               <Info className="w-[15px] h-[15px]" />
@@ -104,7 +101,7 @@ export function TopNav() {
 
             <button
               onClick={handleInstallClick}
-              className="flex min-h-[42px] items-center gap-1.5 text-white text-[14px] sm:text-[14.5px] font-semibold border border-[#146BFF] bg-[#146BFF] rounded-xl px-3.5 hover:bg-[#0A0A0A] hover:border-[#0A0A0A] transition-colors cursor-pointer shadow-[0_8px_20px_rgba(20,107,255,0.18)]"
+              className="flex min-h-[36px] items-center gap-1.5 text-white text-[14px] sm:text-[14.5px] font-semibold border border-[#D8E5F7] bg-white text-[#0A0A0A] rounded-lg px-2.5 hover:bg-[#EEF5FF] hover:border-[#BFD2F0] hover:text-[#146BFF] transition-colors cursor-pointer shadow-none"
             >
               <Download className="w-[14px] h-[14px]" />
               <span className="hidden sm:inline">{t("navInstall")}</span>
@@ -116,7 +113,7 @@ export function TopNav() {
               rel="noopener noreferrer"
               aria-label="Follow on X"
               title="Follow on X"
-              className="flex min-h-[42px] items-center justify-center text-[#111111] border border-[#E5E7EB] rounded-xl w-[42px] sm:w-auto sm:px-3.5 gap-2 hover:bg-[#EEF5FF] transition-colors"
+              className="flex min-h-[36px] items-center justify-center text-[#111111] border border-[#E5E7EB] rounded-lg w-[42px] sm:w-auto sm:px-2.5 gap-2 hover:bg-[#EEF5FF] transition-colors"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true" className="w-[14px] h-[14px] fill-current">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
