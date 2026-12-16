@@ -75,6 +75,20 @@ export function Home() {
 
   const allToolsFlat = rawCategories.flatMap((c) => c.tools);
 
+  const officeToolNames = [
+    "PDF to Word",
+    "Word to PDF",
+    "Image to PDF",
+    "Compress PDF",
+    "Merge PDF",
+    "Split PDF",
+    "PowerPoint to PDF",
+    "PDF to Image",
+  ];
+  const officeTools = officeToolNames
+    .map((name) => allToolsFlat.find((tool) => tool.name === name))
+    .filter(Boolean) as typeof allToolsFlat;
+
   // Build recommended tools based on usage and some default featured things
   const popularTools = [...allToolsFlat]
     .filter((a) => (usageStats[a.name] || 0) > 0)
@@ -111,8 +125,16 @@ export function Home() {
   if (popularTools.length > 0) {
     categories.unshift({
       name: t("recommended"),
-      count: "Top picks",
+      count: "Your top picks",
       tools: popularTools.map(t => ({ ...t, featured: true })),
+    });
+  }
+
+  if (officeTools.length > 0) {
+    categories.unshift({
+      name: "Popular office tools",
+      count: "Most used",
+      tools: officeTools.map((t) => ({ ...t, featured: false })),
     });
   }
 
@@ -159,14 +181,15 @@ export function Home() {
       <TopNav />
 
       <main className="flex-1">
-        <div className="max-w-7xl mx-auto px-5 py-10 md:py-14">
+        <div className="bg-[#0B5CFF] text-white">
+          <div className="max-w-7xl mx-auto px-5 py-12 md:py-16">
           <h1 className="m-0 font-bold text-4xl md:text-6xl leading-[1.02] tracking-[-0.035em] max-w-[20ch]">
             {t("heroA")}{" "}
-            <span className="text-[#146BFF]">
+            <span className="text-white/80">
               {t("heroB")}
             </span>
           </h1>
-          <p className="mt-6 text-[17px] md:text-[18px] leading-[1.7] text-[#0A0A0A]/60 max-w-[54ch]">
+          <p className="mt-6 text-[17px] md:text-[18px] leading-[1.7] text-white/78 max-w-[54ch]">
             {t("heroSub")}
           </p>
 
@@ -180,6 +203,7 @@ export function Home() {
               onSelect={trackUsage}
             />
           </div>
+        </div>
         </div>
 
         <div className="max-w-7xl mx-auto px-5 py-12 md:py-16">
