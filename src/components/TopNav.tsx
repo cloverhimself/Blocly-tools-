@@ -1,4 +1,4 @@
-import { Download, Info, X, Monitor, Smartphone, Apple, Globe } from "lucide-react";
+import { Info, X, Monitor, Smartphone, Apple, Globe } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useI18n, LANGS } from "../lib/i18n";
 
@@ -12,8 +12,22 @@ export function TopNav() {
       e.preventDefault();
       setDeferredPrompt(e);
     };
+
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-    return (
+    return () => window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+  }, []);
+
+  const handleInstallClick = async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === "accepted") setDeferredPrompt(null);
+    } else {
+      setShowInstallGuide(true);
+    }
+  };
+
+  return (
     <>
       <header className="sticky top-0 z-40 w-full h-[58px] border-b border-[#E5EAF1] bg-white/94 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-5 h-full flex items-center justify-between">
@@ -22,11 +36,17 @@ export function TopNav() {
           </a>
 
           <nav className="flex items-center gap-5 sm:gap-7">
-            <a href="/" className="hidden sm:block text-[12px] uppercase tracking-[0.08em] text-[#6B7280] hover:text-[#0A0A0A] transition-colors">
+            <a
+              href="/"
+              className="hidden sm:block text-[12px] uppercase tracking-[0.08em] text-[#6B7280] hover:text-[#0A0A0A] transition-colors"
+            >
               Tools
             </a>
 
-            <a href="/#popular-office-tools" className="hidden md:block text-[12px] uppercase tracking-[0.08em] text-[#6B7280] hover:text-[#0A0A0A] transition-colors">
+            <a
+              href="/#popular-office-tools"
+              className="hidden md:block text-[12px] uppercase tracking-[0.08em] text-[#6B7280] hover:text-[#0A0A0A] transition-colors"
+            >
               Popular
             </a>
 
@@ -68,10 +88,14 @@ export function TopNav() {
           <div className="bg-white border border-[#E5E7EB] max-w-xl w-full rounded-2xl shadow-[0_24px_80px_rgba(15,23,42,0.16)] flex flex-col max-h-[90vh]">
             <div className="flex items-center justify-between p-4 border-b border-[#E5E7EB]">
               <h2 className="font-bold text-lg text-[#111111]">Install Guide</h2>
-              <button onClick={() => setShowInstallGuide(false)} className="w-8 h-8 min-h-0 hover:bg-[#EEF5FF] rounded-full transition-colors text-[#111111]">
-                <X className="w-5 h-5 mx-auto"/>
+              <button
+                onClick={() => setShowInstallGuide(false)}
+                className="w-9 h-9 min-h-0 hover:bg-[#EEF5FF] rounded-full transition-colors text-[#111111]"
+              >
+                <X className="w-5 h-5 mx-auto" />
               </button>
             </div>
+
             <div className="p-6 overflow-y-auto space-y-6">
               <p className="text-[14px] text-[#111111]/80 leading-relaxed font-medium">
                 BTools is a Progressive Web App. You can install it for a more app-like experience and quick access from your device.
@@ -79,7 +103,7 @@ export function TopNav() {
 
               <div className="space-y-3 bg-[#F8FAFC] p-4 border border-[#E5E7EB] rounded-xl">
                 <h3 className="font-bold flex items-center gap-2 text-[#111111]">
-                  <Monitor className="w-[18px] h-[18px]"/> Desktop
+                  <Monitor className="w-[18px] h-[18px]" /> Desktop
                 </h3>
                 <p className="m-0 text-[14px] leading-relaxed text-[#111111]/70">
                   Use the Install button above or the install icon in Chrome or Edge's address bar.
@@ -88,7 +112,7 @@ export function TopNav() {
 
               <div className="space-y-3 bg-[#F8FAFC] p-4 border border-[#E5E7EB] rounded-xl">
                 <h3 className="font-bold flex items-center gap-2 text-[#111111]">
-                  <Smartphone className="w-[18px] h-[18px]"/> Android
+                  <Smartphone className="w-[18px] h-[18px]" /> Android
                 </h3>
                 <p className="m-0 text-[14px] leading-relaxed text-[#111111]/70">
                   Open the browser menu and choose Install app or Add to Home screen.
@@ -97,7 +121,7 @@ export function TopNav() {
 
               <div className="space-y-3 bg-[#F8FAFC] p-4 border border-[#E5E7EB] rounded-xl">
                 <h3 className="font-bold flex items-center gap-2 text-[#111111]">
-                  <Apple className="w-[18px] h-[18px]"/> iPhone / iPad
+                  <Apple className="w-[18px] h-[18px]" /> iPhone / iPad
                 </h3>
                 <p className="m-0 text-[14px] leading-relaxed text-[#111111]/70">
                   In Safari, tap Share and choose Add to Home Screen.
