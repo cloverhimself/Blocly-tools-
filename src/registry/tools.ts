@@ -267,7 +267,7 @@ export const toolRegistry: Record<string, ToolDefinition> = {
     route: "/tools/word-pdf",
     status: "stable",
     keywords: ["word", "doc", "docx", "pdf", "convert", "document", "office"],
-    iconName: "FileOutput",
+    iconName: "FileText",
   },
   excelToCsv: {
     id: "excelToCsv",
