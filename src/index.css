@@ -67,3 +67,137 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+
+/* Accessibility + full legacy UI normalization */
+body {
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button, select, input:not([type="checkbox"]):not([type="radio"]) {
+  min-height: 44px;
+}
+
+input, select, textarea {
+  font-size: 16px !important;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgb(20 107 255 / .25);
+  outline-offset: 2px;
+}
+
+/* Remove the remaining neo-brutalist language from older tool pages. */
+[class*="bg-[#FAFAFA]"] {
+  background-color: var(--btools-surface) !important;
+}
+
+[class*="border-[#111111]"] {
+  border-color: var(--btools-line) !important;
+}
+
+[class*="border-2"][class*="border-[#111111]"],
+[class*="border-[1.8px]"][class*="border-[#111111]"] {
+  border-width: 1px !important;
+}
+
+[class*="rounded-sm"] {
+  border-radius: 10px !important;
+}
+
+[class*="shadow-[4px_4px_0px_#111111]"],
+[class*="shadow-[3px_3px_0px_#111111]"],
+[class*="shadow-[2px_2px_0px_#111111]"],
+[class*="shadow-[1px_1px_0px_#111111]"] {
+  box-shadow: 0 12px 36px rgb(15 23 42 / .08) !important;
+}
+
+/* Make older compact labels readable without changing content structure. */
+[class*="text-[10px]"],
+[class*="text-[10.5px]"],
+[class*="text-[11px]"],
+[class*="text-[11.5px]"],
+[class*="text-[12px]"] {
+  font-size: 13px !important;
+}
+
+[class*="text-[12.5px]"],
+[class*="text-[13px]"] {
+  font-size: 14px !important;
+}
+
+/* Normalize primary actions from the old yellow/black system. */
+[class*="bg-[#FFD400]"] {
+  background-color: var(--btools-blue) !important;
+  color: #fff !important;
+  border-color: var(--btools-blue) !important;
+}
+
+[class*="bg-[#111111]"][class*="text-[#FFD400]"] {
+  color: #fff !important;
+}
+
+[class*="hover:bg-[#111111]"]:hover {
+  background-color: #0a0a0a !important;
+  color: #fff !important;
+}
+
+[class*="hover:bg-[#FFD400]"]:hover {
+  background-color: var(--btools-blue-soft) !important;
+  color: var(--btools-blue) !important;
+}
+
+/* Softer cards/panels site-wide. */
+[class*="bg-white"][class*="border"] {
+  border-color: var(--btools-line);
+}
+
+/* New motion language for loaders and progress. */
+@keyframes btools-orbit {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes btools-progress {
+  0% { transform: translateX(-120%); }
+  55% { transform: translateX(70%); }
+  100% { transform: translateX(260%); }
+}
+
+.btools-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 3px solid #dbe7ff;
+  border-top-color: var(--btools-blue);
+  animation: btools-orbit .8s linear infinite;
+}
+
+.btools-loading-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: var(--btools-muted);
+  font-weight: 600;
+}
+
+.btools-indeterminate {
+  animation: btools-progress 1.15s cubic-bezier(.4,0,.2,1) infinite;
+}
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  button { min-height: 46px; }
+}
