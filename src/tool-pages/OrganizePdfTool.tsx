@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { ToolLayout } from "../components/ToolLayout";
 import { Dropzone, type DropzoneState } from "../components/Dropzone";
-import { LayoutGrid, Download, Loader2, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { LayoutGrid, Download, Loader2, X, ChevronLeft, ChevronRight, RotateCw } from "lucide-react";
 import { getPdfjs, renderPageToCanvas, downloadBlob } from "../lib/pdf";
 import { PrivacyNote } from "./ImageToPdfTool";
 
-type Pg = { orig: number; thumb: string };
+type Pg = { orig: number; thumb: string; rotation: number };
 
 export function OrganizePdfTool() {
   const [state, setState] = useState<DropzoneState>("empty");
@@ -33,7 +33,7 @@ export function OrganizePdfTool() {
       const thumbs: Pg[] = [];
       for (let i = 1; i <= doc.numPages; i++) {
         const canvas = await renderPageToCanvas(doc, i, 0.4);
-        thumbs.push({ orig: i - 1, thumb: canvas.toDataURL("image/jpeg", 0.7) });
+        thumbs.push({ orig: i - 1, thumb: canvas.toDataURL("image/jpeg", 0.7), rotation: 0 });
       }
       setPages(thumbs);
     } catch {
@@ -61,17 +61,24 @@ export function OrganizePdfTool() {
       return next;
     });
   const del = (i: number) => setPages((prev) => prev.filter((_, idx) => idx !== i));
+  const rotate = (i: number) =>
+    setPages((prev) =>
+      prev.map((p, idx) => idx === i ? { ...p, rotation: (p.rotation + 90) % 360 } : p)
+    );
 
   const save = async () => {
     if (!buffer || pages.length === 0) return;
     setBusy(true);
     setError(null);
     try {
-      const { PDFDocument } = await import("pdf-lib");
+      const { PDFDocument, degrees } = await import("pdf-lib");
       const src = await PDFDocument.load(buffer);
       const out = await PDFDocument.create();
       const copied = await out.copyPages(src, pages.map((p) => p.orig));
-      copied.forEach((p) => out.addPage(p));
+      copied.forEach((p, i) => {
+        p.setRotation(degrees(pages[i].rotation));
+        out.addPage(p);
+      });
       downloadBlob(new Blob([await out.save()], { type: "application/pdf" }), (fileName || "document").replace(/\.pdf$/i, "") + "-organized.pdf");
     } catch (e: any) {
       setError(e?.message || "Could not save the PDF.");
@@ -83,7 +90,7 @@ export function OrganizePdfTool() {
   return (
     <ToolLayout
       title="Organize PDF"
-      description="Reorder or delete pages visually, then export a clean new PDF, all in your browser."
+      description="Reorder, delete or rotate pages visually, then export a clean new PDF in your browser."
       category="PDF Tools"
     >
       <div className="max-w-4xl mx-auto space-y-6">
@@ -109,17 +116,22 @@ export function OrganizePdfTool() {
         {pages.length > 0 && (
           <>
             <div className="flex items-center justify-between flex-wrap gap-3">
-              <p className="text-sm text-[#111111]/60">{pages.length} pages. Reorder with the arrows, remove with the x.</p>
+              <p className="text-sm text-[#111111]/60">{pages.length} pages. Reorder with the arrows, rotate, or remove pages.</p>
               <button onClick={reset} className="text-sm underline text-[#111111]/55 hover:text-[#111111]">Use a different file</button>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
               {pages.map((p, i) => (
                 <div key={p.orig} className="border border-[#111111]/15 rounded-sm bg-white overflow-hidden group">
                   <div className="relative bg-[#111111]/5">
-                    <img src={p.thumb} alt={`Page ${i + 1}`} className="w-full h-auto block" />
-                    <button onClick={() => del(i)} className="absolute top-1.5 right-1.5 bg-white/90 border border-[#111111]/20 rounded-sm p-1 hover:bg-red-500 hover:text-white transition" title="Delete page">
-                      <X className="w-3.5 h-3.5" />
-                    </button>
+                    <img src={p.thumb} alt={`Page ${i + 1}`} style={{ transform: `rotate(${p.rotation}deg)` }} className="w-full h-auto block transition-transform duration-200" />
+                    <div className="absolute top-1.5 right-1.5 flex gap-1">
+                      <button onClick={() => rotate(i)} className="bg-white/90 border border-[#DCE3ED] rounded-lg p-1.5 hover:bg-[#EEF5FF] hover:text-[#146BFF] transition" title="Rotate page">
+                        <RotateCw className="w-3.5 h-3.5" />
+                      </button>
+                      <button onClick={() => del(i)} className="bg-white/90 border border-[#DCE3ED] rounded-lg p-1.5 hover:bg-red-500 hover:text-white transition" title="Delete page">
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                   </div>
                   <div className="flex items-center justify-between px-2 py-1.5">
                     <button onClick={() => move(i, -1)} disabled={i === 0} className="p-1 disabled:opacity-20 hover:text-[#FFD400]"><ChevronLeft className="w-4 h-4" /></button>
