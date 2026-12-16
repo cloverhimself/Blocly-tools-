@@ -52,17 +52,16 @@ export function TopNav() {
 
   return (
     <>
-      <header className="w-full border-b border-[#111111] bg-[#FAFAFA]">
+      <header className="w-full border-b border-[#E5E7EB] bg-white">
         <div className="max-w-7xl mx-auto px-5 h-[62px] flex items-center justify-between gap-3.5">
           <a href="/" className="flex items-center gap-2.5 text-[#111111]">
-            <img src="/logo.svg" alt="Blocly" className="w-[20px] h-[20px] block flex-none" />
-            <span className="font-extrabold text-[18px] tracking-tight">Blocly</span>
-            <span className="font-mono text-[11px] text-[#111111]/50">/tools</span>
+            <img src="/btools-logo.png" alt="Blocly" className="w-[26px] h-[26px] object-contain block flex-none" />
+            <span className="font-semibold text-[17px] tracking-[-0.02em]">BTools</span>
           </a>
           <nav className="flex items-center gap-3 sm:gap-4">
             <a
               href="/"
-              className="hidden md:block text-[#111111] text-[13.5px] font-semibold border-b-2 border-transparent pb-[1px] hover:border-[#FFD400]"
+              className="hidden md:block text-[#111111] text-[13.5px] font-semibold border-b-2 border-transparent pb-[1px] hover:border-[#146BFF]"
             >
               {t("navTools")}
             </a>
@@ -73,7 +72,7 @@ export function TopNav() {
                 value={lang}
                 onChange={(e) => setLang(e.target.value as any)}
                 aria-label="Language"
-                className="bg-transparent text-[13px] sm:text-[13.5px] font-semibold cursor-pointer focus:outline-none hover:text-[#FFD400] appearance-none"
+                className="bg-transparent text-[13px] sm:text-[13.5px] font-semibold cursor-pointer focus:outline-none hover:text-[#146BFF] appearance-none"
               >
                 {LANGS.map((l) => (
                   <option key={l.code} value={l.code}>
@@ -85,7 +84,7 @@ export function TopNav() {
 
             <button
               onClick={handleShare}
-              className="flex items-center gap-1.5 text-[#111111] text-[13px] sm:text-[13.5px] font-semibold px-1 py-1.5 hover:text-[#FFD400] transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 text-[#111111] text-[13px] sm:text-[13.5px] font-semibold px-1 py-1.5 hover:text-[#146BFF] transition-colors cursor-pointer"
               title={t("navShare")}
             >
               <Share2 className="w-[15px] h-[15px]" />
@@ -94,7 +93,7 @@ export function TopNav() {
 
             <button
               onClick={() => setShowInstallGuide(true)}
-              className="flex items-center gap-1.5 text-[#111111] text-[13px] sm:text-[13.5px] font-semibold px-1 py-1.5 hover:text-[#FFD400] transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 text-[#111111] text-[13px] sm:text-[13.5px] font-semibold px-1 py-1.5 hover:text-[#146BFF] transition-colors cursor-pointer"
               title={t("navGuide")}
             >
               <Info className="w-[15px] h-[15px]" />
@@ -103,7 +102,7 @@ export function TopNav() {
 
             <button
               onClick={handleInstallClick}
-              className="flex items-center gap-1.5 text-[#111111] text-[13px] sm:text-[13.5px] font-semibold border border-[#111111] bg-[#FFD400] rounded-sm px-2.5 sm:px-3 py-1.5 hover:bg-[#111111] hover:text-[#FFD400] transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 text-[#111111] text-[13px] sm:text-[13.5px] font-semibold border border-[#E5E7EB] bg-[#FFD400] rounded-sm px-2.5 sm:px-3 py-1.5 hover:bg-[#111111] hover:text-[#146BFF] transition-colors cursor-pointer"
             >
               <Download className="w-[14px] h-[14px]" />
               <span className="hidden sm:inline">{t("navInstall")}</span>
@@ -115,7 +114,7 @@ export function TopNav() {
               rel="noopener noreferrer"
               aria-label="Follow on X"
               title="Follow on X"
-              className="flex items-center justify-center text-[#111111] border border-[#111111] rounded-sm w-[34px] h-[31px] sm:w-auto sm:px-3 sm:py-1.5 gap-2 hover:bg-[#FFD400] transition-colors"
+              className="flex items-center justify-center text-[#111111] border border-[#E5E7EB] rounded-lg w-[34px] h-[31px] sm:w-auto sm:px-3 sm:py-1.5 gap-2 hover:bg-[#EEF5FF] transition-colors"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true" className="w-[14px] h-[14px] fill-current">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -128,10 +127,10 @@ export function TopNav() {
 
       {showInstallGuide && (
         <div className="fixed inset-0 bg-[#111111]/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#FAFAFA] border border-[#111111] max-w-xl w-full rounded-sm shadow-xl flex flex-col max-h-[90vh]">
-             <div className="flex items-center justify-between p-4 border-b border-[#111111]">
+          <div className="bg-white border border-[#E5E7EB] max-w-xl w-full rounded-2xl shadow-[0_24px_80px_rgba(15,23,42,0.16)] flex flex-col max-h-[90vh]">
+             <div className="flex items-center justify-between p-4 border-b border-[#E5E7EB]">
                 <h2 className="font-bold text-lg text-[#111111]">Install Guide</h2>
-                <button onClick={() => setShowInstallGuide(false)} className="p-1.5 hover:bg-[#FFD400] border border-transparent hover:border-[#111111] rounded-sm transition-colors text-[#111111]">
+                <button onClick={() => setShowInstallGuide(false)} className="p-1.5 hover:bg-[#FFD400] border border-transparent hover:border-[#E5E7EB] rounded-lg transition-colors text-[#111111]">
                    <X className="w-5 h-5"/>
                 </button>
              </div>
@@ -140,7 +139,7 @@ export function TopNav() {
                    Blocly Tools is a Progressive Web App (PWA). You can install it on your device for a native app experience, an app drawer icon, and offline access without needing an App Store.
                 </p>
 
-                <div className="space-y-3 bg-white p-4 border border-[#111111]/10 rounded-sm">
+                <div className="space-y-3 bg-white p-4 border border-[#E5E7EB]/10 rounded-sm">
                    <h3 className="font-bold flex items-center gap-2 text-[#111111]">
                      <Monitor className="w-[18px] h-[18px]"/> Desktop (Chrome / Edge)
                    </h3>
@@ -151,7 +150,7 @@ export function TopNav() {
                    </ul>
                 </div>
 
-                <div className="space-y-3 bg-white p-4 border border-[#111111]/10 rounded-sm">
+                <div className="space-y-3 bg-white p-4 border border-[#E5E7EB]/10 rounded-sm">
                    <h3 className="font-bold flex items-center gap-2 text-[#111111]">
                      <Smartphone className="w-[18px] h-[18px]"/> Android (Chrome)
                    </h3>
@@ -162,7 +161,7 @@ export function TopNav() {
                    </ul>
                 </div>
 
-                <div className="space-y-3 bg-white p-4 border border-[#111111]/10 rounded-sm">
+                <div className="space-y-3 bg-white p-4 border border-[#E5E7EB]/10 rounded-sm">
                    <h3 className="font-bold flex items-center gap-2 text-[#111111]">
                      <Apple className="w-[18px] h-[18px]"/> iOS (Safari)
                    </h3>
