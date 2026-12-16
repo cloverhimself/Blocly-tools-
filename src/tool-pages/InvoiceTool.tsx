@@ -45,33 +45,33 @@ export function InvoiceTool() {
   const total = subtotal + tax;
 
   return (
-    <div className="w-full min-h-screen bg-[#F5F8FC] text-[#0A0A0A] font-sans flex flex-col print:bg-white">
+    <div className="w-full min-h-screen btools-page-bg text-[#0A0A0A] font-sans flex flex-col print:bg-white">
       <div className="print:hidden">
         <TopNav />
       </div>
 
-      <section className="bg-[linear-gradient(135deg,#0B5CFF_0%,#3B82F6_45%,#EAF2FF_100%)] text-white print:hidden">
+      <section className="bg-transparent text-[#0A0A0A] print:hidden">
         <div className="max-w-6xl mx-auto px-5 py-9 md:py-12 flex flex-col lg:flex-row lg:items-end gap-7 justify-between">
           <div>
-            <div className="inline-flex items-center gap-2.5 mb-4 text-white/75 text-[14px] font-medium">
+            <div className="inline-flex items-center gap-2.5 mb-4 text-[#5F7084] text-[14px] font-medium">
               <FileText className="w-5 h-5" />
               Business tools
             </div>
             <h1 className="m-0 text-[36px] md:text-[44px] font-bold tracking-[-0.04em] leading-none">
               Invoice Generator
             </h1>
-            <p className="mt-4 mb-0 max-w-[58ch] text-[17px] leading-[1.7] text-white/78">
+            <p className="mt-4 mb-0 max-w-[58ch] text-[17px] leading-[1.7] text-[#53657A]">
               Create a clean professional invoice, edit it in place, then print or save it as a PDF.
             </p>
           </div>
 
           <div className="flex flex-wrap gap-3 items-end">
             <label className="flex flex-col gap-1.5">
-              <span className="text-[13px] font-semibold text-white/70">Currency</span>
+              <span className="text-[13px] font-semibold text-[#5F7084]">Currency</span>
               <select
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
-                className="min-w-[130px] bg-white text-[#0A0A0A] border-0 rounded-xl px-3.5 py-2.5 font-semibold"
+                className="min-w-[130px] bg-white/85 text-[#0A0A0A] border border-[#D8E5F7] rounded-xl px-3.5 py-2.5 font-semibold backdrop-blur"
               >
                 <option value="$">USD ($)</option>
                 <option value="€">EUR (€)</option>
@@ -88,7 +88,7 @@ export function InvoiceTool() {
 
             <button
               onClick={() => window.print()}
-              className="min-h-[46px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#0A0A0A] text-white rounded-xl font-semibold hover:bg-white hover:text-[#0A0A0A] transition-colors"
+              className="min-h-[46px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#146BFF] text-white rounded-xl font-semibold hover:bg-[#0A0A0A] transition-colors"
             >
               <Printer className="w-4 h-4" />
               Print / Save PDF
