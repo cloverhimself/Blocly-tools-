@@ -201,3 +201,13 @@ textarea:focus-visible {
   body { font-size: 16px; }
   button { min-height: 46px; }
 }
+
+.btools-spinner-sm {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: btools-orbit .7s linear infinite;
+}
