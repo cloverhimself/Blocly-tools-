@@ -78,11 +78,15 @@ export function Home() {
   const officeToolNames = [
     "PDF to Word",
     "Word to PDF",
+    "Excel to PDF",
     "Image to PDF",
     "Compress PDF",
     "Merge PDF",
-    "Split PDF",
-    "PowerPoint to PDF",
+    "Add Page Numbers",
+    "Watermark PDF",
+    "Sign PDF",
+    "Quotation Generator",
+    "Receipt Generator",
     "PDF to Image",
   ];
   const officeTools = officeToolNames
