@@ -155,18 +155,18 @@ export function Home() {
   const isSearching = q.length > 0;
 
   return (
-    <div className="w-full min-h-screen bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
+    <div className="w-full min-h-screen bg-white text-[#0A0A0A] font-sans flex flex-col">
       <TopNav />
 
       <main className="flex-1">
         <div className="max-w-7xl mx-auto px-5 py-10 md:py-14">
-          <h1 className="m-0 font-extrabold text-4xl md:text-6xl leading-[1.02] tracking-[-0.035em] max-w-[20ch]">
+          <h1 className="m-0 font-bold text-4xl md:text-6xl leading-[1.02] tracking-[-0.035em] max-w-[20ch]">
             {t("heroA")}{" "}
-            <span className="border-b-[0.16em] border-[#FFD400] pb-[0.02em]">
+            <span className="text-[#146BFF]">
               {t("heroB")}
             </span>
           </h1>
-          <p className="mt-6 text-[16px] md:text-[17px] leading-relaxed text-[#111111]/60 max-w-[54ch]">
+          <p className="mt-6 text-[16px] md:text-[17px] leading-relaxed text-[#0A0A0A]/60 max-w-[54ch]">
             {t("heroSub")}
           </p>
 
@@ -188,13 +188,13 @@ export function Home() {
             return (
               <div key={i} className="mb-10 last:mb-0">
                 <div className="flex items-center gap-3.5 mb-5">
-                  <h2 className="m-0 text-[17px] font-extrabold tracking-[-0.01em]">
+                  <h2 className="m-0 text-[17px] font-semibold tracking-[-0.01em]">
                     {cat.name}
                   </h2>
-                  <span className="font-mono text-[11.5px] text-[#111111]/45">
+                  <span className="font-mono text-[11.5px] text-[#0A0A0A]/45">
                     {cat.count}
                   </span>
-                  <span className="flex-1 h-px bg-[#111111]"></span>
+                  <span className="flex-1 h-px bg-[#E5E7EB]"></span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   {cat.tools.map((t, j) => (
