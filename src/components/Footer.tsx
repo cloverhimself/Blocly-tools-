@@ -8,7 +8,7 @@ export function Footer() {
         <div className="flex flex-wrap gap-9 justify-between">
           <div className="max-w-[320px]">
              <div className="flex items-center gap-2.5 mb-3">
-              <img src="/btools-logo.png" alt="Blocly" className="w-[25px] h-[25px] object-contain block" />
+              <img src="/logo.svg" alt="Blocly" className="w-[25px] h-[25px] object-contain block" />
               <span className="font-semibold text-[16px] tracking-tight">Blocly Tools</span>
             </div>
             <p className="m-0 text-[13px] leading-relaxed text-[#111111]/60">
