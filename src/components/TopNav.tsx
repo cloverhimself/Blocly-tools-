@@ -53,15 +53,15 @@ export function TopNav() {
   return (
     <>
       <header className="w-full border-b border-[#E5E7EB] bg-white">
-        <div className="max-w-7xl mx-auto px-5 h-[62px] flex items-center justify-between gap-3.5">
+        <div className="max-w-7xl mx-auto px-5 h-[68px] flex items-center justify-between gap-3.5">
           <a href="/" className="flex items-center gap-2.5 text-[#111111]">
             <img src="/logo.svg" alt="Blocly" className="w-[26px] h-[26px] object-contain block flex-none" />
-            <span className="font-semibold text-[17px] tracking-[-0.02em]">BTools</span>
+            <span className="font-bold text-[18px] tracking-[-0.02em]">BTools</span>
           </a>
           <nav className="flex items-center gap-3 sm:gap-4">
             <a
               href="/"
-              className="hidden md:block text-[#111111] text-[13.5px] font-semibold border-b-2 border-transparent pb-[1px] hover:border-[#146BFF]"
+              className="hidden md:block text-[#111111] text-[14.5px] font-semibold border-b-2 border-transparent pb-[1px] hover:border-[#146BFF]"
             >
               {t("navTools")}
             </a>
@@ -72,7 +72,7 @@ export function TopNav() {
                 value={lang}
                 onChange={(e) => setLang(e.target.value as any)}
                 aria-label="Language"
-                className="bg-transparent text-[13px] sm:text-[13.5px] font-semibold cursor-pointer focus:outline-none hover:text-[#146BFF] appearance-none"
+                className="bg-transparent text-[14px] sm:text-[14.5px] font-semibold cursor-pointer focus:outline-none hover:text-[#146BFF] appearance-none"
               >
                 {LANGS.map((l) => (
                   <option key={l.code} value={l.code}>
@@ -84,7 +84,7 @@ export function TopNav() {
 
             <button
               onClick={handleShare}
-              className="flex items-center gap-1.5 text-[#111111] text-[13px] sm:text-[13.5px] font-semibold px-1 py-1.5 hover:text-[#146BFF] transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 text-[#111111] text-[14px] sm:text-[14.5px] font-semibold px-1 py-1.5 hover:text-[#146BFF] transition-colors cursor-pointer"
               title={t("navShare")}
             >
               <Share2 className="w-[15px] h-[15px]" />
@@ -93,7 +93,7 @@ export function TopNav() {
 
             <button
               onClick={() => setShowInstallGuide(true)}
-              className="flex items-center gap-1.5 text-[#111111] text-[13px] sm:text-[13.5px] font-semibold px-1 py-1.5 hover:text-[#146BFF] transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 text-[#111111] text-[14px] sm:text-[14.5px] font-semibold px-1 py-1.5 hover:text-[#146BFF] transition-colors cursor-pointer"
               title={t("navGuide")}
             >
               <Info className="w-[15px] h-[15px]" />
@@ -102,7 +102,7 @@ export function TopNav() {
 
             <button
               onClick={handleInstallClick}
-              className="flex items-center gap-1.5 text-[#111111] text-[13px] sm:text-[13.5px] font-semibold border border-[#E5E7EB] bg-[#FFD400] rounded-sm px-2.5 sm:px-3 py-1.5 hover:bg-[#111111] hover:text-[#146BFF] transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 text-[#111111] text-[14px] sm:text-[14.5px] font-semibold border border-[#E5E7EB] bg-[#FFD400] rounded-sm px-2.5 sm:px-3 py-1.5 hover:bg-[#111111] hover:text-[#146BFF] transition-colors cursor-pointer"
             >
               <Download className="w-[14px] h-[14px]" />
               <span className="hidden sm:inline">{t("navInstall")}</span>
@@ -119,7 +119,7 @@ export function TopNav() {
               <svg viewBox="0 0 24 24" aria-hidden="true" className="w-[14px] h-[14px] fill-current">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
               </svg>
-              <span className="hidden sm:inline text-[13px] sm:text-[13.5px] font-semibold">Follow</span>
+              <span className="hidden sm:inline text-[14px] sm:text-[14.5px] font-semibold">Follow</span>
             </a>
           </nav>
         </div>
@@ -143,7 +143,7 @@ export function TopNav() {
                    <h3 className="font-bold flex items-center gap-2 text-[#111111]">
                      <Monitor className="w-[18px] h-[18px]"/> Desktop (Chrome / Edge)
                    </h3>
-                   <ul className="text-[13px] space-y-2 list-disc pl-5 text-[#111111]/70 leading-relaxed">
+                   <ul className="text-[14px] space-y-2 list-disc pl-5 text-[#111111]/70 leading-relaxed">
                       <li>Click the <strong>"Install App"</strong> button in the top navigation above.</li>
                       <li>Alternatively, look for the install icon (a monitor with a downward arrow &#10515;) in the right side of your browser's address bar.</li>
                       <li>Click it and select "Install". The app will open in its own window and appear in your operating system's application menu.</li>
@@ -154,7 +154,7 @@ export function TopNav() {
                    <h3 className="font-bold flex items-center gap-2 text-[#111111]">
                      <Smartphone className="w-[18px] h-[18px]"/> Android (Chrome)
                    </h3>
-                   <ul className="text-[13px] space-y-2 list-disc pl-5 text-[#111111]/70 leading-relaxed">
+                   <ul className="text-[14px] space-y-2 list-disc pl-5 text-[#111111]/70 leading-relaxed">
                       <li>Tap the three dots menu (<strong>&vellip;</strong>) in the top right corner.</li>
                       <li>Scroll down and tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</li>
                       <li>Confirm the prompt. Blocly will be installed straight to your device app drawer and home screen like a normal mobile app.</li>
@@ -165,7 +165,7 @@ export function TopNav() {
                    <h3 className="font-bold flex items-center gap-2 text-[#111111]">
                      <Apple className="w-[18px] h-[18px]"/> iOS (Safari)
                    </h3>
-                   <ul className="text-[13px] space-y-2 list-disc pl-5 text-[#111111]/70 leading-relaxed">
+                   <ul className="text-[14px] space-y-2 list-disc pl-5 text-[#111111]/70 leading-relaxed">
                       <li>Open this site in Safari (Apple does not support installation from Chrome/Firefox on iOS).</li>
                       <li>Tap the <strong>Share</strong> button (square with an up arrow) at the bottom of the screen.</li>
                       <li>Scroll down and tap <strong>"Add to Home Screen" <span className="text-xl inline-block align-middle leading-none">+</span></strong>.</li>
