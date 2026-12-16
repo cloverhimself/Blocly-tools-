@@ -32,7 +32,7 @@ export function ToolLayout({ title, description, category = 'Developer', childre
       <TopNav />
       <main className="flex-1">
         <div className="max-w-5xl mx-auto px-5 py-10 md:py-14">
-          <div className="font-mono text-[12px] text-[#111111]/60 mb-6">
+          <div className="text-[14px] font-medium text-[#111111]/60 mb-6">
             <a href="/" className="text-[#111111] underline decoration-[#146BFF] decoration-2 underline-offset-2">Tools</a>
             <span className="text-[#111111]/40 mx-2">/</span>
             <span className="text-[#111111]">{category}</span>
@@ -40,10 +40,10 @@ export function ToolLayout({ title, description, category = 'Developer', childre
             <span className="text-[#111111]">{title}</span>
           </div>
 
-          <h1 className="m-0 text-[32px] md:text-[38px] font-bold tracking-[-0.03em] leading-[1.05]">
+          <h1 className="m-0 text-[34px] md:text-[42px] font-bold tracking-[-0.03em] leading-[1.05]">
             {title}
           </h1>
-          <p className="mt-4 mb-8 text-[16px] leading-[1.5] text-[#111111]/66 max-w-[62ch]">
+          <p className="mt-4 mb-8 text-[17px] leading-[1.7] text-[#111111]/66 max-w-[62ch]">
             {description}
           </p>
 
