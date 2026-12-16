@@ -166,7 +166,7 @@ export function Home() {
               {t("heroB")}
             </span>
           </h1>
-          <p className="mt-6 text-[16px] md:text-[17px] leading-relaxed text-[#0A0A0A]/60 max-w-[54ch]">
+          <p className="mt-6 text-[17px] md:text-[18px] leading-[1.7] text-[#0A0A0A]/60 max-w-[54ch]">
             {t("heroSub")}
           </p>
 
@@ -188,7 +188,7 @@ export function Home() {
             return (
               <div key={i} className="mb-10 last:mb-0">
                 <div className="flex items-center gap-3.5 mb-5">
-                  <h2 className="m-0 text-[17px] font-semibold tracking-[-0.01em]">
+                  <h2 className="m-0 text-[18px] font-semibold tracking-[-0.01em]">
                     {cat.name}
                   </h2>
                   <span className="font-mono text-[11.5px] text-[#0A0A0A]/45">
