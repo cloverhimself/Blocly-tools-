@@ -13,73 +13,54 @@ export function TopNav() {
       setDeferredPrompt(e);
     };
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-    return () => window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-  }, []);
-
-  const handleInstallClick = async () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === "accepted") setDeferredPrompt(null);
-    } else {
-      setShowInstallGuide(true);
-    }
-  };
-
-  return (
+    return (
     <>
-      <header className="sticky top-0 z-40 w-full pointer-events-none">
-        <nav className="pointer-events-auto mx-auto mt-3 w-fit max-w-[calc(100vw-24px)] min-h-[40px] rounded-full border border-[#DCE6F3]/90 bg-white/90 backdrop-blur-xl shadow-[0_8px_28px_rgba(15,23,42,0.06)] flex items-center gap-0.5 px-1">
-          <a
-            href="/"
-            className="min-h-[32px] flex items-center px-2.5 text-[14px] font-semibold tracking-[-0.02em] text-[#0A0A0A] rounded-full hover:bg-[#F4F8FC] transition-colors"
-          >
+      <header className="sticky top-0 z-40 w-full h-[58px] border-b border-[#E5EAF1] bg-white/94 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-5 h-full flex items-center justify-between">
+          <a href="/" className="text-[15px] font-semibold tracking-[0.12em] uppercase text-[#0A0A0A]">
             BTools
           </a>
 
-          <span className="w-px h-5 bg-[#DFE7F0]" />
+          <nav className="flex items-center gap-5 sm:gap-7">
+            <a href="/" className="hidden sm:block text-[12px] uppercase tracking-[0.08em] text-[#6B7280] hover:text-[#0A0A0A] transition-colors">
+              Tools
+            </a>
 
-          <a
-            href="/"
-            className="hidden sm:flex min-h-[32px] items-center px-2.5 rounded-full text-[13.5px] font-medium text-[#35485B] hover:bg-[#F4F8FC] hover:text-[#146BFF] transition-colors"
-          >
-            {t("navTools")}
-          </a>
+            <a href="/#popular-office-tools" className="hidden md:block text-[12px] uppercase tracking-[0.08em] text-[#6B7280] hover:text-[#0A0A0A] transition-colors">
+              Popular
+            </a>
 
-          <label
-            className="min-h-[32px] flex items-center gap-1.5 px-2 rounded-full text-[#35485B] hover:bg-[#F4F8FC] transition-colors cursor-pointer"
-            title="Language"
-          >
-            <Globe className="w-4 h-4" />
-            <select
-              value={lang}
-              onChange={(e) => setLang(e.target.value as any)}
-              aria-label="Language"
-              className="bg-transparent text-[13.5px] font-medium cursor-pointer focus:outline-none appearance-none"
+            <label className="hidden sm:flex items-center gap-1.5 text-[#6B7280] cursor-pointer" title="Language">
+              <Globe className="w-[14px] h-[14px]" />
+              <select
+                value={lang}
+                onChange={(e) => setLang(e.target.value as any)}
+                aria-label="Language"
+                className="bg-transparent text-[12px] uppercase tracking-[0.06em] cursor-pointer focus:outline-none appearance-none"
+              >
+                {LANGS.map((l) => (
+                  <option key={l.code} value={l.code}>{l.label}</option>
+                ))}
+              </select>
+            </label>
+
+            <button
+              onClick={() => setShowInstallGuide(true)}
+              className="w-8 h-8 min-h-0 flex items-center justify-center text-[#6B7280] hover:text-[#0A0A0A] transition-colors"
+              aria-label={t("navGuide")}
+              title={t("navGuide")}
             >
-              {LANGS.map((l) => (
-                <option key={l.code} value={l.code}>{l.label}</option>
-              ))}
-            </select>
-          </label>
+              <Info className="w-[15px] h-[15px]" />
+            </button>
 
-          <button
-            onClick={() => setShowInstallGuide(true)}
-            className="w-8 h-8 min-h-0 rounded-full flex items-center justify-center text-[#35485B] hover:bg-[#F4F8FC] hover:text-[#146BFF] transition-colors"
-            aria-label={t("navGuide")}
-            title={t("navGuide")}
-          >
-            <Info className="w-4 h-4" />
-          </button>
-
-          <button
-            onClick={handleInstallClick}
-            className="min-h-[32px] flex items-center gap-1.5 w-8 h-8 min-h-0 rounded-full bg-[#146BFF] text-white text-[13px] font-semibold justify-center hover:bg-[#0A0A0A] transition-colors"
-          >
-            <Download className="w-4 h-4" />
-            
-          </button>
-        </nav>
+            <button
+              onClick={handleInstallClick}
+              className="min-h-[34px] px-3.5 rounded-md bg-[#146BFF] text-white text-[12px] uppercase tracking-[0.06em] font-semibold hover:bg-[#0A0A0A] transition-colors"
+            >
+              Install
+            </button>
+          </nav>
+        </div>
       </header>
 
       {showInstallGuide && (
