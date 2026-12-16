@@ -31,22 +31,26 @@ export function ToolLayout({ title, description, category = 'Developer', childre
     <div className="w-full min-h-screen bg-white text-[#0A0A0A] font-sans flex flex-col">
       <TopNav />
       <main className="flex-1">
-        <div className="max-w-5xl mx-auto px-5 py-10 md:py-14">
-          <div className="text-[14px] font-medium text-[#111111]/60 mb-6">
-            <a href="/" className="text-[#111111] underline decoration-[#146BFF] decoration-2 underline-offset-2">Tools</a>
-            <span className="text-[#111111]/40 mx-2">/</span>
-            <span className="text-[#111111]">{category}</span>
-            <span className="text-[#111111]/40 mx-2">/</span>
-            <span className="text-[#111111]">{title}</span>
+        <section className="bg-[#0B5CFF] text-white">
+          <div className="max-w-5xl mx-auto px-5 py-9 md:py-12">
+            <div className="text-[14px] font-medium text-white/72 mb-6">
+              <a href="/" className="text-white underline decoration-white/45 decoration-2 underline-offset-4">Tools</a>
+              <span className="text-white/45 mx-2">/</span>
+              <span>{category}</span>
+              <span className="text-white/45 mx-2">/</span>
+              <span>{title}</span>
+            </div>
+
+            <h1 className="m-0 text-[34px] md:text-[44px] font-bold tracking-[-0.035em] leading-[1.04]">
+              {title}
+            </h1>
+            <p className="mt-4 mb-0 text-[17px] md:text-[18px] leading-[1.7] text-white/78 max-w-[62ch]">
+              {description}
+            </p>
           </div>
+        </section>
 
-          <h1 className="m-0 text-[34px] md:text-[42px] font-bold tracking-[-0.03em] leading-[1.05]">
-            {title}
-          </h1>
-          <p className="mt-4 mb-8 text-[17px] leading-[1.7] text-[#111111]/66 max-w-[62ch]">
-            {description}
-          </p>
-
+        <div className="max-w-5xl mx-auto px-5 py-9 md:py-12">
           {children}
         </div>
       </main>
