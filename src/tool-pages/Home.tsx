@@ -210,7 +210,11 @@ export function Home() {
           {categories.map((cat, i) => {
             // Let the page show all categories by default on the grid
             return (
-              <div key={i} className="mb-10 last:mb-0">
+              <div
+                key={i}
+                id={cat.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}
+                className="mb-10 last:mb-0 scroll-mt-6"
+              >
                 <div className="flex items-center gap-3.5 mb-5">
                   <h2 className="m-0 text-[18px] font-semibold tracking-[-0.01em]">
                     {cat.name}
