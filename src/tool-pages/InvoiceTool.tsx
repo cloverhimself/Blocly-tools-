@@ -11,236 +11,246 @@ interface LineItem {
 
 export function InvoiceTool() {
   const [invoiceNum, setInvoiceNum] = useState("INV-001");
-  const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
+  const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
   const [from, setFrom] = useState("My Company\n123 Business Rd\nCity, State 12345");
   const [to, setTo] = useState("Client Name\n456 Client St\nCity, State 67890");
   const [currency, setCurrency] = useState("$");
   const [taxRate, setTaxRate] = useState(0);
+  const [notes, setNotes] = useState("Thank you for your business.");
 
   const [items, setItems] = useState<LineItem[]>([
-    { desc: "Web Development Services", qty: 1, price: 1500 },
-    { desc: "Hosting (1 Year)", qty: 1, price: 120 }
+    { desc: "Professional services", qty: 1, price: 1500 },
+    { desc: "Hosting", qty: 1, price: 120 },
   ]);
 
-  const handleAddItem = () => {
-    setItems([...items, { desc: "", qty: 1, price: 0 }]);
+  const handleAddItem = () => setItems([...items, { desc: "", qty: 1, price: 0 }]);
+  const handleRemoveItem = (index: number) => setItems(items.filter((_, i) => i !== index));
+
+  const updateItem = (index: number, field: keyof LineItem, val: string | number) => {
+    const next = [...items];
+    (next[index] as any)[field] = val;
+    setItems(next);
   };
 
-  const handleRemoveItem = (index: number) => {
-    setItems(items.filter((_, i) => i !== index));
-  };
-
-  const updateItem = (index: number, field: keyof LineItem, val: any) => {
-    const newItems = [...items];
-    (newItems[index] as any)[field] = val;
-    setItems(newItems);
-  };
-
-  const subtotal = items.reduce((acc, curr) => acc + (curr.qty * curr.price), 0);
+  const subtotal = items.reduce((acc, item) => acc + item.qty * item.price, 0);
   const tax = taxRate >= 0 ? subtotal * (taxRate / 100) : 0;
   const total = subtotal + tax;
 
-  const handlePrint = () => {
-    window.print();
-  };
-
   return (
-    <div className="w-full min-h-screen bg-[#FAFAFA] text-[#111111] font-sans flex flex-col print:bg-white print:text-black">
+    <div className="w-full min-h-screen bg-[#F5F8FC] text-[#0A0A0A] font-sans flex flex-col print:bg-white">
       <div className="print:hidden">
         <TopNav />
       </div>
-      
-      <main className="flex-1 max-w-5xl mx-auto w-full px-5 py-10 flex flex-col print:p-0 print:max-w-none">
-        
-        {/* Editor Controls (Hidden on print) */}
-        <div className="mb-10 w-full text-left print:hidden flex flex-col md:flex-row gap-6 justify-between md:items-end">
-          <div>
-            <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 bg-[#FFD400] flex items-center justify-center shadow-[4px_4px_0px_#111111] border-2 border-[#111111]">
-                <FileText className="w-5 h-5 text-[#111111]" />
-              </div>
-              <h1 className="m-0 font-extrabold text-2xl tracking-[-0.01em]">Invoice Generator</h1>
-            </div>
-            <p className="text-[#111111]/60 text-sm">Create and print clean invoices instantly in your browser</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
-             <div className="flex items-center gap-2">
-                <span className="font-mono text-[10px] uppercase font-bold text-[#111111]/60">Currency</span>
-                <select 
-                  className="bg-white border-2 border-[#111111] font-mono text-sm px-2 py-1 focus:outline-none"
-                  value={currency}
-                  onChange={(e) => setCurrency(e.target.value)}
-                >
-                  <option value="$">USD ($)</option>
-                  <option value="€">EUR (€)</option>
-                  <option value="£">GBP (£)</option>
-                  <option value="¥">JPY (¥)</option>
-                  <option value="₹">INR (₹)</option>
-                  <option value="A$">AUD (A$)</option>
-                  <option value="C$">CAD (C$)</option>
-                  <option value="₦">NGN (₦)</option>
-                  <option value="R">ZAR (R)</option>
-                  <option value="">None</option>
-                </select>
-             </div>
-             
-             <label className="flex items-center gap-2 cursor-pointer">
-                <input 
-                  type="checkbox" 
-                  checked={taxRate >= 0}
-                  onChange={(e) => setTaxRate(e.target.checked ? 10 : -1)}
-                  className="w-4 h-4 accent-[#111111] cursor-pointer"
-                />
-                <span className="font-mono text-[10px] uppercase font-bold text-[#111111] cursor-pointer">Include Tax</span>
-             </label>
 
-            <button 
-              onClick={handlePrint}
-              className="flex items-center gap-2 px-6 py-3 bg-[#111111] text-white font-mono text-sm uppercase font-bold hover:bg-[#111111]/90 active:scale-[0.99] transition-all ml-0 md:ml-2 sm:w-auto"
+      <section className="bg-[#0B5CFF] text-white print:hidden">
+        <div className="max-w-6xl mx-auto px-5 py-9 md:py-12 flex flex-col lg:flex-row lg:items-end gap-7 justify-between">
+          <div>
+            <div className="inline-flex items-center gap-2.5 mb-4 text-white/75 text-[14px] font-medium">
+              <FileText className="w-5 h-5" />
+              Business tools
+            </div>
+            <h1 className="m-0 text-[36px] md:text-[44px] font-bold tracking-[-0.04em] leading-none">
+              Invoice Generator
+            </h1>
+            <p className="mt-4 mb-0 max-w-[58ch] text-[17px] leading-[1.7] text-white/78">
+              Create a clean professional invoice, edit it in place, then print or save it as a PDF.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-3 items-end">
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[13px] font-semibold text-white/70">Currency</span>
+              <select
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value)}
+                className="min-w-[130px] bg-white text-[#0A0A0A] border-0 rounded-xl px-3.5 py-2.5 font-semibold"
+              >
+                <option value="$">USD ($)</option>
+                <option value="€">EUR (€)</option>
+                <option value="£">GBP (£)</option>
+                <option value="¥">JPY (¥)</option>
+                <option value="₹">INR (₹)</option>
+                <option value="A$">AUD (A$)</option>
+                <option value="C$">CAD (C$)</option>
+                <option value="₦">NGN (₦)</option>
+                <option value="R">ZAR (R)</option>
+                <option value="">None</option>
+              </select>
+            </label>
+
+            <button
+              onClick={() => window.print()}
+              className="min-h-[46px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#0A0A0A] text-white rounded-xl font-semibold hover:bg-white hover:text-[#0A0A0A] transition-colors"
             >
-              <Printer className="w-4 h-4" /> Print / Save PDF
+              <Printer className="w-4 h-4" />
+              Print / Save PDF
             </button>
           </div>
         </div>
+      </section>
 
-        {/* Invoice Paper (What gets printed) */}
-        <div className="bg-white border-2 border-[#111111] p-10 md:p-16 shadow-[8px_8px_0px_#111111] print:shadow-none print:border-none print:p-0 flex flex-col gap-10">
-           
-           <div className="flex flex-col md:flex-row justify-between items-start gap-10">
-             <div className="w-full md:w-1/2">
-                <h2 className="font-extrabold text-4xl uppercase tracking-tighter mb-6">Invoice</h2>
-                <textarea 
-                  className="w-full whitespace-pre-wrap focus:outline-none focus:bg-slate-50 border border-transparent hover:border-slate-200 resize-none font-medium leading-relaxed print:hover:border-transparent" 
-                  value={from} 
-                  onChange={e => setFrom(e.target.value)}
+      <main className="flex-1 max-w-6xl mx-auto w-full px-5 py-8 md:py-12 print:p-0 print:max-w-none">
+        <div className="bg-white border border-[#DCE3ED] rounded-[24px] shadow-[0_24px_70px_rgba(15,23,42,0.08)] overflow-hidden print:shadow-none print:border-none print:rounded-none">
+          <div className="h-2 bg-[#0B5CFF] print:hidden" />
+
+          <div className="p-6 sm:p-9 md:p-12 flex flex-col gap-10">
+            <div className="flex flex-col md:flex-row justify-between gap-8">
+              <div className="max-w-[440px] flex-1">
+                <div className="text-[13px] uppercase tracking-[0.08em] font-semibold text-[#6B7280] mb-2">
+                  From
+                </div>
+                <textarea
+                  className="w-full rounded-xl border border-transparent hover:border-[#DCE3ED] focus:border-[#146BFF] focus:bg-[#F8FBFF] outline-none resize-none p-3 -ml-3 font-medium leading-[1.7]"
+                  value={from}
+                  onChange={(e) => setFrom(e.target.value)}
                   rows={4}
-                  spellCheck={false}
                 />
-             </div>
-             <div className="w-full md:w-1/3 flex flex-col gap-4 text-left md:text-right">
-                <div className="flex flex-col">
-                  <span className="font-mono text-xs uppercase font-bold text-[#111111]/60">Invoice No.</span>
-                  <input 
-                    type="text" 
-                    value={invoiceNum} 
-                    onChange={e => setInvoiceNum(e.target.value)}
-                    className="text-left md:text-right focus:outline-none font-bold text-lg focus:bg-slate-50 hover:bg-slate-50 border border-transparent hover:border-slate-200 print:hover:border-transparent"
-                  />
-                </div>
-                <div className="flex flex-col">
-                  <span className="font-mono text-xs uppercase font-bold text-[#111111]/60">Date</span>
-                  <input 
-                    type="date" 
-                    value={date} 
-                    onChange={e => setDate(e.target.value)}
-                    className="text-left md:text-right focus:outline-none font-bold focus:bg-slate-50 hover:bg-slate-50 border border-transparent hover:border-slate-200 print:hover:border-transparent print:appearance-none"
-                  />
-                </div>
-             </div>
-           </div>
+              </div>
 
-           <div className="w-full md:w-1/2">
-             <span className="font-mono text-xs uppercase font-bold text-[#111111]/60 block mb-2">Bill To</span>
-             <textarea 
-                className="w-full whitespace-pre-wrap focus:outline-none focus:bg-slate-50 border border-transparent hover:border-slate-200 resize-none font-medium leading-relaxed print:hover:border-transparent" 
-                value={to} 
-                onChange={e => setTo(e.target.value)}
+              <div className="md:text-right md:min-w-[240px]">
+                <div className="text-[#0B5CFF] font-bold text-[34px] tracking-[-0.04em] mb-5">INVOICE</div>
+                <div className="grid grid-cols-[auto_1fr] md:grid-cols-[auto_130px] gap-x-4 gap-y-3 items-center text-[14px]">
+                  <span className="text-[#6B7280] font-medium">Invoice no.</span>
+                  <input
+                    value={invoiceNum}
+                    onChange={(e) => setInvoiceNum(e.target.value)}
+                    className="md:text-right rounded-lg border border-[#E5E7EB] px-2.5 py-2 font-semibold"
+                  />
+                  <span className="text-[#6B7280] font-medium">Date</span>
+                  <input
+                    type="date"
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                    className="md:text-right rounded-lg border border-[#E5E7EB] px-2.5 py-2 font-semibold"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-2xl bg-[#EEF5FF] p-5 md:p-6">
+              <div className="text-[13px] uppercase tracking-[0.08em] font-semibold text-[#0B5CFF] mb-2">
+                Bill to
+              </div>
+              <textarea
+                className="w-full bg-transparent outline-none resize-none font-medium leading-[1.7]"
+                value={to}
+                onChange={(e) => setTo(e.target.value)}
                 rows={4}
-                spellCheck={false}
-             />
-           </div>
+              />
+            </div>
 
-           {/* Table */}
-           <div className="overflow-x-auto w-full">
-             <table className="w-full text-left border-y-2 border-[#111111] min-w-[500px]">
-               <thead>
-                 <tr className="border-b-2 border-[#111111] bg-slate-50 print:bg-transparent">
-                   <th className="py-3 px-4 font-mono text-xs uppercase font-bold w-full">Description</th>
-                   <th className="py-3 px-4 font-mono text-xs uppercase font-bold text-right">Qty</th>
-                   <th className="py-3 px-4 font-mono text-xs uppercase font-bold text-right">Price</th>
-                   <th className="py-3 px-4 font-mono text-xs uppercase font-bold text-right">Total</th>
-                   <th className="py-3 px-2 print:hidden w-10"></th>
-                 </tr>
-               </thead>
-               <tbody className="divide-y divide-[#111111]/10">
-                 {items.map((item, i) => (
-                   <tr key={i} className="group">
-                     <td className="py-2 px-4">
-                       <input 
-                         type="text" 
-                         value={item.desc}
-                         onChange={e => updateItem(i, 'desc', e.target.value)}
-                         className="w-full focus:outline-none focus:bg-slate-50 p-1 border border-transparent hover:border-slate-200 font-medium print:hover:border-transparent"
-                         placeholder="Item description..."
-                       />
-                     </td>
-                     <td className="py-2 px-4 text-right">
-                       <input 
-                         type="number" 
-                         value={item.qty}
-                         onChange={e => updateItem(i, 'qty', parseFloat(e.target.value) || 0)}
-                         className="w-16 text-right focus:outline-none flex-none focus:bg-slate-50 p-1 border border-transparent hover:border-slate-200 font-mono text-sm print:hover:border-transparent"
-                       />
-                     </td>
-                     <td className="py-2 px-4 flex justify-end items-center gap-1">
-                       <span className="font-mono text-sm text-[#111111]/50">{currency}</span>
-                       <input 
-                         type="number" 
-                         value={item.price}
-                         onChange={e => updateItem(i, 'price', parseFloat(e.target.value) || 0)}
-                         className="w-20 text-right focus:outline-none flex-none focus:bg-slate-50 p-1 border border-transparent hover:border-slate-200 font-mono text-sm print:hover:border-transparent"
-                       />
-                     </td>
-                     <td className="py-2 px-4 text-right font-mono font-bold">
-                       {currency}{(item.qty * item.price).toFixed(2)}
-                     </td>
-                     <td className="py-2 px-2 print:hidden align-middle">
-                       <button onClick={() => handleRemoveItem(i)} className="text-red-500 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-1 w-full hover:bg-red-50">
-                          <Trash2 className="w-4 h-4" />
-                       </button>
-                     </td>
-                   </tr>
-                 ))}
-               </tbody>
-             </table>
-             <div className="mt-4 print:hidden">
-                <button onClick={handleAddItem} className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider bg-slate-100 hover:bg-slate-200 px-3 py-2 transition-all border border-[#111111]/10">
-                  <Plus className="w-3 h-3" /> Add Item
-                </button>
-             </div>
-           </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[660px] text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-[#DCE3ED] text-[13px] uppercase tracking-[0.06em] text-[#6B7280]">
+                    <th className="py-3 pr-4 font-semibold">Description</th>
+                    <th className="py-3 px-3 font-semibold text-right w-24">Qty</th>
+                    <th className="py-3 px-3 font-semibold text-right w-36">Price</th>
+                    <th className="py-3 px-3 font-semibold text-right w-36">Total</th>
+                    <th className="py-3 pl-2 w-10 print:hidden"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {items.map((item, i) => (
+                    <tr key={i} className="border-b border-[#EDF1F5] group">
+                      <td className="py-3 pr-4">
+                        <input
+                          value={item.desc}
+                          onChange={(e) => updateItem(i, "desc", e.target.value)}
+                          placeholder="Item description"
+                          className="w-full rounded-lg border border-transparent hover:border-[#E5E7EB] focus:border-[#146BFF] px-2.5 py-2 outline-none font-medium"
+                        />
+                      </td>
+                      <td className="py-3 px-3">
+                        <input
+                          type="number"
+                          value={item.qty}
+                          onChange={(e) => updateItem(i, "qty", parseFloat(e.target.value) || 0)}
+                          className="w-full text-right rounded-lg border border-[#E5E7EB] px-2.5 py-2 outline-none"
+                        />
+                      </td>
+                      <td className="py-3 px-3">
+                        <div className="flex items-center justify-end gap-1">
+                          <span className="text-[#6B7280]">{currency}</span>
+                          <input
+                            type="number"
+                            value={item.price}
+                            onChange={(e) => updateItem(i, "price", parseFloat(e.target.value) || 0)}
+                            className="w-24 text-right rounded-lg border border-[#E5E7EB] px-2.5 py-2 outline-none"
+                          />
+                        </div>
+                      </td>
+                      <td className="py-3 px-3 text-right font-semibold">
+                        {currency}{(item.qty * item.price).toFixed(2)}
+                      </td>
+                      <td className="py-3 pl-2 print:hidden">
+                        <button
+                          onClick={() => handleRemoveItem(i)}
+                          aria-label="Remove item"
+                          className="w-10 h-10 min-h-0 rounded-lg text-[#9CA3AF] hover:text-red-600 hover:bg-red-50 transition-colors"
+                        >
+                          <Trash2 className="w-4 h-4 mx-auto" />
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
 
-            {/* Totals */}
-           <div className="flex justify-end mt-4">
-             <div className="w-full sm:w-1/2 md:w-1/3 flex flex-col gap-2">
-                <div className="flex justify-between items-center py-2 border-b border-[#111111]/10">
-                   <span className="font-mono text-xs uppercase font-bold text-[#111111]/60">Subtotal</span>
-                   <span className="font-mono font-bold">{currency}{subtotal.toFixed(2)}</span>
+              <button
+                onClick={handleAddItem}
+                className="print:hidden mt-4 inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-xl bg-[#EEF5FF] text-[#0B5CFF] font-semibold hover:bg-[#DCEAFF] transition-colors"
+              >
+                <Plus className="w-4 h-4" />
+                Add item
+              </button>
+            </div>
+
+            <div className="grid gap-8 md:grid-cols-[1fr_340px] items-start">
+              <div>
+                <div className="text-[13px] uppercase tracking-[0.08em] font-semibold text-[#6B7280] mb-2">
+                  Notes
                 </div>
-                {taxRate >= 0 && (
-                  <div className="flex justify-between items-center py-2 border-b border-[#111111]/10 group">
-                     <span className="font-mono text-xs uppercase font-bold text-[#111111]/60 flex items-center gap-2">
-                       Tax/VAT %
-                       <input 
-                         type="number" 
-                         value={taxRate}
-                         onChange={e => setTaxRate(parseFloat(e.target.value) || 0)}
-                         className="w-12 text-center bg-slate-100 border border-transparent group-hover:border-slate-300 focus:outline-none focus:bg-white print:hidden px-1"
-                       />
-                     </span>
-                     <span className="font-mono font-bold">{currency}{tax.toFixed(2)}</span>
-                  </div>
-                )}
-                <div className="flex justify-between items-center py-4">
-                   <span className="font-extrabold text-xl uppercase tracking-tighter">Total Due</span>
-                   <span className="font-extrabold text-2xl tracking-tight">{currency}{total.toFixed(2)}</span>
+                <textarea
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  rows={3}
+                  className="w-full rounded-xl border border-[#E5E7EB] p-3.5 outline-none focus:border-[#146BFF] resize-none text-[14px] leading-[1.7]"
+                />
+              </div>
+
+              <div className="rounded-2xl bg-[#F8FAFC] border border-[#E5E7EB] p-5">
+                <div className="flex justify-between py-2 text-[15px]">
+                  <span className="text-[#6B7280]">Subtotal</span>
+                  <strong>{currency}{subtotal.toFixed(2)}</strong>
                 </div>
-             </div>
-           </div>
+
+                <div className="flex justify-between items-center py-2 text-[15px]">
+                  <span className="text-[#6B7280] flex items-center gap-2">
+                    Tax / VAT
+                    <input
+                      type="number"
+                      value={taxRate}
+                      onChange={(e) => setTaxRate(parseFloat(e.target.value) || 0)}
+                      className="print:hidden w-16 rounded-lg border border-[#DCE3ED] px-2 py-1.5 text-center text-[#0A0A0A]"
+                    />
+                    <span className="print:hidden">%</span>
+                  </span>
+                  <strong>{currency}{tax.toFixed(2)}</strong>
+                </div>
+
+                <div className="mt-3 pt-4 border-t border-[#DCE3ED] flex justify-between items-end gap-5">
+                  <span className="font-semibold text-[16px]">Total due</span>
+                  <span className="font-bold text-[28px] tracking-[-0.03em] text-[#0B5CFF]">
+                    {currency}{total.toFixed(2)}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-
       </main>
-      
+
       <div className="print:hidden">
         <Footer />
       </div>
