@@ -14,14 +14,12 @@ const popular = [
 
 export function Footer() {
   return (
-    <footer className="w-full mt-auto border-t border-[#D8E6F8]/80 bg-transparent">
+    <footer className="w-full mt-auto bg-transparent">
       <div className="max-w-7xl mx-auto px-5 pt-16 md:pt-24 pb-8">
-        <div className="grid gap-10 md:grid-cols-[1.3fr_1fr] md:items-end">
-          <div>
-            <p className="m-0 max-w-[560px] text-[18px] md:text-[22px] leading-[1.5] tracking-[-0.02em] text-[#25384D]">
-              Useful tools for documents, PDFs, images and everyday work.
-            </p>
-          </div>
+        <div className="grid gap-10 md:grid-cols-[1.15fr_1fr] md:items-end">
+          <p className="m-0 max-w-[560px] text-[18px] md:text-[22px] leading-[1.5] tracking-[-0.02em] text-[#25384D]">
+            Useful tools for documents, PDFs, images and everyday work.
+          </p>
 
           <div className="grid grid-cols-2 gap-8 md:justify-self-end md:min-w-[420px]">
             <div>
@@ -48,15 +46,23 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 md:mt-24">
-          <div className="text-[clamp(84px,17vw,230px)] leading-[0.72] font-semibold tracking-[-0.08em] text-[#146BFF] select-none">
-            BTOOLS
+        <div className="mt-16 md:mt-24 border-t border-[#C9D9EC] pt-8">
+          <div className="text-[clamp(96px,18vw,250px)] leading-[0.72] font-serif tracking-[-0.07em] text-[#0A0A0A] select-none">
+            BTOOLS.
           </div>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-between text-[13px] text-[#74869A]">
+
+          <div className="mt-8 md:mt-10 overflow-hidden rounded-[28px] md:rounded-[40px] border border-[#C9D9EC]">
+            <img
+              src="/footer-art.svg"
+              alt=""
+              aria-hidden="true"
+              className="block w-full aspect-[16/5.6] object-cover"
+            />
+          </div>
+
+          <div className="mt-7 flex flex-col sm:flex-row gap-3 justify-between text-[13px] text-[#74869A]">
             <span>© {new Date().getFullYear()} BTools</span>
-            <a href="https://x.com/clover_himself" target="_blank" rel="noopener noreferrer" className="hover:text-[#146BFF] transition-colors">
-              X / @clover_himself
-            </a>
+            <span>Simple tools. Useful work.</span>
           </div>
         </div>
       </div>
