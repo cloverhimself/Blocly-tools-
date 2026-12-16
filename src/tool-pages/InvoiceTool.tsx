@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { TopNav } from "../components/TopNav";
 import { Footer } from "../components/Footer";
-import { FileText, Printer, Plus, Trash2 } from "lucide-react";
+import { FileText, Printer, Plus, Trash2, ImagePlus, X } from "lucide-react";
 
 interface LineItem {
   desc: string;
@@ -17,6 +17,7 @@ export function InvoiceTool() {
   const [currency, setCurrency] = useState("$");
   const [taxRate, setTaxRate] = useState(0);
   const [notes, setNotes] = useState("Thank you for your business.");
+  const [logo, setLogo] = useState<string | null>(null);
 
   const [items, setItems] = useState<LineItem[]>([
     { desc: "Professional services", qty: 1, price: 1500 },
@@ -32,6 +33,13 @@ export function InvoiceTool() {
     setItems(next);
   };
 
+  const handleLogoUpload = (file?: File) => {
+    if (!file || !file.type.startsWith("image/")) return;
+    const reader = new FileReader();
+    reader.onload = () => setLogo(reader.result as string);
+    reader.readAsDataURL(file);
+  };
+
   const subtotal = items.reduce((acc, item) => acc + item.qty * item.price, 0);
   const tax = taxRate >= 0 ? subtotal * (taxRate / 100) : 0;
   const total = subtotal + tax;
@@ -42,7 +50,7 @@ export function InvoiceTool() {
         <TopNav />
       </div>
 
-      <section className="bg-[#0B5CFF] text-white print:hidden">
+      <section className="bg-[linear-gradient(135deg,#0B5CFF_0%,#3B82F6_45%,#EAF2FF_100%)] text-white print:hidden">
         <div className="max-w-6xl mx-auto px-5 py-9 md:py-12 flex flex-col lg:flex-row lg:items-end gap-7 justify-between">
           <div>
             <div className="inline-flex items-center gap-2.5 mb-4 text-white/75 text-[14px] font-medium">
@@ -90,12 +98,37 @@ export function InvoiceTool() {
       </section>
 
       <main className="flex-1 max-w-6xl mx-auto w-full px-5 py-8 md:py-12 print:p-0 print:max-w-none">
-        <div className="bg-white border border-[#DCE3ED] rounded-[24px] shadow-[0_24px_70px_rgba(15,23,42,0.08)] overflow-hidden print:shadow-none print:border-none print:rounded-none">
-          <div className="h-2 bg-[#0B5CFF] print:hidden" />
-
+        <div className="bg-white border border-[#DCE3ED] rounded-[24px] overflow-hidden print:border-none print:rounded-none">
           <div className="p-6 sm:p-9 md:p-12 flex flex-col gap-10">
             <div className="flex flex-col md:flex-row justify-between gap-8">
               <div className="max-w-[440px] flex-1">
+                <div className="mb-6">
+                  {logo ? (
+                    <div className="inline-flex items-start gap-3">
+                      <div className="max-w-[180px] max-h-[84px] flex items-center">
+                        <img src={logo} alt="Company logo" className="max-h-[84px] max-w-[180px] object-contain" />
+                      </div>
+                      <button
+                        onClick={() => setLogo(null)}
+                        className="print:hidden w-9 h-9 min-h-0 rounded-lg border border-[#E5E7EB] text-[#6B7280] hover:text-red-600 hover:bg-red-50"
+                        aria-label="Remove logo"
+                      >
+                        <X className="w-4 h-4 mx-auto" />
+                      </button>
+                    </div>
+                  ) : (
+                    <label className="print:hidden inline-flex min-h-[44px] items-center gap-2 px-4 py-2.5 rounded-xl border border-dashed border-[#B8CBE5] bg-[#F8FBFF] text-[#0B5CFF] font-semibold cursor-pointer hover:bg-[#EEF5FF] transition-colors">
+                      <ImagePlus className="w-4 h-4" />
+                      Add company logo
+                      <input
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                        className="hidden"
+                        onChange={(e) => handleLogoUpload(e.target.files?.[0])}
+                      />
+                    </label>
+                  )}
+                </div>
                 <div className="text-[13px] uppercase tracking-[0.08em] font-semibold text-[#6B7280] mb-2">
                   From
                 </div>
