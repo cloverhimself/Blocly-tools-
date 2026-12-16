@@ -98,18 +98,21 @@ const toolComponents = {
 
 function PageFallback() {
   return (
-    <div className="w-full min-h-screen flex items-center justify-center bg-[#FAFAFA]">
-      <div className="w-6 h-6 border-2 border-[#111111]/20 border-t-[#FFD400] rounded-full animate-spin" />
+    <div className="w-full min-h-screen flex items-center justify-center bg-white">
+      <div className="btools-loading-shell" role="status" aria-live="polite">
+        <div className="btools-spinner" />
+        <span className="text-[15px]">Opening tool…</span>
+      </div>
     </div>
   );
 }
 
 function MissingTool() {
   return (
-    <div className="w-full min-h-screen bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
+    <div className="w-full min-h-screen bg-white text-[#0A0A0A] font-sans flex flex-col">
       <TopNav />
       <main className="flex-1 max-w-5xl mx-auto w-full px-5 py-10 md:py-14">
-        <h1 className="m-0 text-[32px] md:text-[38px] font-extrabold tracking-[-0.03em] leading-[1.05]">
+        <h1 className="m-0 text-[32px] md:text-[38px] font-bold tracking-[-0.03em] leading-[1.05]">
           Tool not found
         </h1>
         <p className="mt-4 text-[16px] leading-[1.5] text-[#111111]/66">
