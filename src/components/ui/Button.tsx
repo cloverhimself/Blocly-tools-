@@ -9,13 +9,13 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export function Button({ variant = 'primary', icon, isLoading, children, className = '', ...props }: ButtonProps) {
-  const baseClasses = "flex items-center justify-center gap-2 rounded-sm px-4 py-2 font-bold font-sans text-[14px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed";
+  const baseClasses = "flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-bold font-sans text-[14px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed";
   
   const variants = {
-    primary: "bg-[#FFD400] text-[#111111] border border-[#111111] hover:bg-[#111111] hover:text-[#FFD400]",
-    secondary: "bg-white text-[#111111] border border-[#111111] hover:bg-[#FAFAFA]",
+    primary: "bg-[#146BFF] text-white border border-[#146BFF] hover:bg-[#0A0A0A] hover:border-[#0A0A0A]",
+    secondary: "bg-white text-[#111111] border border-[#DDE2EA] hover:bg-[#F8FAFC]",
     danger: "bg-red-500 text-white border border-red-600 hover:bg-red-600",
-    ghost: "bg-transparent text-[#111111] border-none hover:text-[#FFD400]"
+    ghost: "bg-transparent text-[#111111] border-none hover:text-[#146BFF]"
   };
 
   return (
