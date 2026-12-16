@@ -53,9 +53,8 @@ export function Footer() {
 
           <div className="mt-8 md:mt-10 overflow-hidden rounded-[28px] md:rounded-[40px] border border-[#C9D9EC]">
             <img
-              src="/footer-art.svg"
-              alt=""
-              aria-hidden="true"
+              src="https://images.unsplash.com/photo-1770009971150-f50bc7d373a4?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=2400"
+              alt="Abstract blue and white architecture"
               className="block w-full aspect-[16/5.6] object-cover"
             />
           </div>
