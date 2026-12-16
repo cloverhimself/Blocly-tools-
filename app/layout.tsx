@@ -13,6 +13,11 @@ export const metadata: Metadata = {
     siteName: "Blocly Tools",
     type: "website",
   },
+  icons: {
+    icon: "/logo.svg",
+    shortcut: "/logo.svg",
+    apple: "/logo.svg",
+  },
   twitter: {
     card: "summary",
     title: "Blocly Tools - Free Online Tools for Everyday Work",
