@@ -14,17 +14,17 @@ export interface ToolDefinition {
 // "Recommended" is a synthetic category computed at render time from usage
 // stats — it must never appear here.
 export const CATEGORY_ORDER: string[] = [
-  "Everyday Tools",
-  "Video & Audio",
-  "Images",
   "File Conversion",
   "PDF Tools",
+  "Business",
+  "Everyday Tools",
+  "Images",
+  "Video & Audio",
   "Developer",
   "DevOps & SEO",
   "Database Tools",
   "Color Tools",
   "API Tools",
-  "Business",
   "Fun",
 ];
 
@@ -258,6 +258,26 @@ export const toolRegistry: Record<string, ToolDefinition> = {
     status: "stable",
     keywords: ["pdf", "word", "docx", "convert", "document"],
     iconName: "FileText",
+  },
+  wordToPdf: {
+    id: "wordToPdf",
+    name: "Word to PDF",
+    category: "File Conversion",
+    description: "Turn Word documents into shareable PDFs",
+    route: "/tools/word-pdf",
+    status: "stable",
+    keywords: ["word", "doc", "docx", "pdf", "convert", "document", "office"],
+    iconName: "FileOutput",
+  },
+  excelToCsv: {
+    id: "excelToCsv",
+    name: "Excel to CSV",
+    category: "File Conversion",
+    description: "Convert Excel spreadsheets into CSV files",
+    route: "/tools/excel-csv",
+    status: "stable",
+    keywords: ["excel", "xlsx", "xls", "csv", "spreadsheet", "convert", "office"],
+    iconName: "Table",
   },
 
   // --- PDF Tools ---
