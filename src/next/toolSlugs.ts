@@ -63,6 +63,16 @@ export const toolComponentSlugs = [
   "pdf-word",
   "word-pdf",
   "excel-csv",
+  "excel-pdf",
+  "pdf-page-numbers",
+  "watermark-pdf",
+  "sign-pdf",
+  "receipt",
+  "quotation",
+  "letterhead",
+  "meeting-minutes",
+  "email-signature",
+  "working-days",
 ] as const;
 
 export type ToolComponentSlug = (typeof toolComponentSlugs)[number];
