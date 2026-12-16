@@ -20,6 +20,8 @@ export function ImageCompressTool() {
   const [outFile, setOutFile] = useState<File | null>(null);
   const [outUrl, setOutUrl] = useState<string | null>(null);
   const [mode, setMode] = useState<'empty'|'selected'|'processing'|'success'|'error'>('empty');
+  const [targetSizeMB, setTargetSizeMB] = useState(1);
+  const [maxDimension, setMaxDimension] = useState(1920);
   
   const handleFile = (selectedFile: File) => {
     if (!selectedFile.type.startsWith('image/')) {
@@ -44,8 +46,8 @@ export function ImageCompressTool() {
     
     try {
       const options = {
-        maxSizeMB: 1,
-        maxWidthOrHeight: 1920,
+        maxSizeMB: targetSizeMB,
+        maxWidthOrHeight: maxDimension,
         useWebWorker: true,
       };
       
@@ -96,10 +98,33 @@ export function ImageCompressTool() {
             Compress Image
           </h1>
           <p className="mt-4 mb-8 text-[16px] leading-[1.5] text-[#111111]/66 max-w-[62ch]">
-            Dramatically shrink JPG and PNG file sizes directly using a foreground WebWorker without compromising detail.
+            Reduce JPG, PNG and WebP file sizes with control over target size and maximum dimensions, entirely in your browser.
           </p>
 
           <div className="flex flex-col gap-6 w-full mt-6">
+            {mode !== 'empty' && (
+              <div className="grid sm:grid-cols-2 gap-4 max-w-[680px] rounded-2xl border border-[#DCE5F0] bg-white/85 p-5">
+                <label>
+                  <span className="block text-[14px] font-semibold mb-2">Target max size</span>
+                  <select value={targetSizeMB} onChange={(e) => setTargetSizeMB(Number(e.target.value))} className="w-full rounded-xl border border-[#D8E2ED] px-4 py-3 bg-white">
+                    <option value={0.25}>250 KB</option>
+                    <option value={0.5}>500 KB</option>
+                    <option value={1}>1 MB</option>
+                    <option value={2}>2 MB</option>
+                    <option value={4}>4 MB</option>
+                  </select>
+                </label>
+                <label>
+                  <span className="block text-[14px] font-semibold mb-2">Maximum dimension</span>
+                  <select value={maxDimension} onChange={(e) => setMaxDimension(Number(e.target.value))} className="w-full rounded-xl border border-[#D8E2ED] px-4 py-3 bg-white">
+                    <option value={1280}>1280 px</option>
+                    <option value={1920}>1920 px</option>
+                    <option value={2560}>2560 px</option>
+                    <option value={3840}>3840 px</option>
+                  </select>
+                </label>
+              </div>
+            )}
             <div className="relative">
                <Dropzone 
                  state={dzState} 
@@ -141,14 +166,14 @@ export function ImageCompressTool() {
 
                 {mode === 'processing' && (
                   <>
-                    <div className="font-mono text-[12px] text-[#111111] text-center animate-pulse">Running compression algorithm...</div>
+                    <div className="font-mono text-[12px] text-[#111111] text-center animate-pulse">Compressing image...</div>
                   </>
                 )}
 
                 {mode === 'success' && (
                   <>
                     <DownloadButton 
-                      label={`Download squeezed frame`}
+                      label={`Download compressed image`}
                       onDownload={handleDownload}
                     />
                     <div className="flex justify-between items-center gap-2 font-mono text-[11.5px]">
