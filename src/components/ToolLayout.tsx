@@ -28,23 +28,23 @@ function useToolSeo(title: string, description: string) {
 export function ToolLayout({ title, description, category = 'Developer', children }: ToolLayoutProps) {
   useToolSeo(title, description);
   return (
-    <div className="w-full min-h-screen bg-white text-[#0A0A0A] font-sans flex flex-col">
+    <div className="w-full min-h-screen btools-page-bg text-[#0A0A0A] font-sans flex flex-col">
       <TopNav />
       <main className="flex-1">
-        <section className="bg-[linear-gradient(135deg,#0B5CFF_0%,#3B82F6_45%,#EAF2FF_100%)] text-white">
+        <section className="bg-transparent text-[#0A0A0A]">
           <div className="max-w-5xl mx-auto px-5 py-9 md:py-12">
-            <div className="text-[14px] font-medium text-white/72 mb-6">
-              <a href="/" className="text-white underline decoration-white/45 decoration-2 underline-offset-4">Tools</a>
-              <span className="text-white/45 mx-2">/</span>
+            <div className="text-[14px] font-medium text-[#5B6B7D] mb-6">
+              <a href="/" className="text-[#146BFF] underline decoration-[#146BFF]/30 decoration-2 underline-offset-4">Tools</a>
+              <span className="text-[#8A98A8] mx-2">/</span>
               <span>{category}</span>
-              <span className="text-white/45 mx-2">/</span>
+              <span className="text-[#8A98A8] mx-2">/</span>
               <span>{title}</span>
             </div>
 
             <h1 className="m-0 text-[34px] md:text-[44px] font-bold tracking-[-0.035em] leading-[1.04]">
               {title}
             </h1>
-            <p className="mt-4 mb-0 text-[17px] md:text-[18px] leading-[1.7] text-white/82 max-w-[62ch]">
+            <p className="mt-4 mb-0 text-[17px] md:text-[18px] leading-[1.7] text-[#526276] max-w-[62ch]">
               {description}
             </p>
           </div>
