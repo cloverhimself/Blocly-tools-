@@ -2,7 +2,7 @@ import React from 'react';
 
 export function Card({ children, className = '' }: { children: React.ReactNode, className?: string }) {
   return (
-    <div className={`border border-[#111111] bg-white rounded-sm overflow-hidden ${className}`}>
+    <div className={`border border-[#E5E7EB] bg-white rounded-xl shadow-[0_8px_28px_rgba(15,23,42,0.04)] overflow-hidden ${className}`}>
       {children}
     </div>
   );
@@ -10,7 +10,7 @@ export function Card({ children, className = '' }: { children: React.ReactNode, 
 
 export function CardHeader({ children, className = '' }: { children: React.ReactNode, className?: string }) {
   return (
-    <div className={`flex justify-between items-center px-5 py-3 border-b border-[#111111] bg-[#FAFAFA] ${className}`}>
+    <div className={`flex justify-between items-center px-5 py-3 border-b border-[#E5E7EB] bg-[#F8FAFC] ${className}`}>
       {children}
     </div>
   );
