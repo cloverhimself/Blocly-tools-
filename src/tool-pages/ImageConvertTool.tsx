@@ -1,3 +1,4 @@
+import { ConversionProgress } from "../components/ConversionProgress";
 import { useState, useRef } from "react";
 import { Dropzone, DropzoneState } from "../components/Dropzone";
 import { DownloadButton } from "../components/DownloadButton";
@@ -120,7 +121,7 @@ export function ImageConvertTool() {
                  fileName={file?.name} 
                  fileMeta={file ? `${formatBytes(file.size)} - ${fileExt}` : undefined} 
                  onFileSelect={handleFile}
-                 onReset={handleReset}
+                 onReset={mode !== "processing" ? handleReset : undefined}
                  accept="image/*"
                  icon={ImageIcon}
                />
@@ -172,7 +173,7 @@ export function ImageConvertTool() {
 
                 {mode === 'processing' && (
                   <>
-                    <div className="font-mono text-[12px] text-[#111111] text-center animate-pulse">Processing canvas...</div>
+                    <ConversionProgress steps={["Converting image"]} currentStep={0} />
                   </>
                 )}
 

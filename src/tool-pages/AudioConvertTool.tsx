@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Dropzone, DropzoneState } from "../components/Dropzone";
-import { ProgressBar } from "../components/ProgressBar";
+import { ConversionProgress } from "../components/ConversionProgress";
 import { DownloadButton } from "../components/DownloadButton";
 import { FFmpeg } from "@ffmpeg/ffmpeg";
 import { fetchFile, toBlobURL } from "@ffmpeg/util";
@@ -25,25 +25,16 @@ export function AudioConvertTool() {
   const [format, setFormat] = useState<Format>('MP3');
   const [quality, setQuality] = useState<Quality>('192');
   
-  const [mode, setMode] = useState<'empty'|'selected'|'loading'|'processing'|'success'|'error'>('empty');
-  const [progress, setProgress] = useState(0);
+  const [mode, setMode] = useState<'empty'|'selected'|'loading'|'processing'|'finalizing'|'success'|'error'>('empty');
+  const [progress, setProgress] = useState<number>();
   const [privacyOpen, setPrivacyOpen] = useState(false);
   
   const ffmpegRef = useRef(new FFmpeg());
   
   useEffect(() => {
-    let timer: any;
-    if (mode === 'loading') {
-      // Simulate WASM download progress over 4 seconds
-      timer = setInterval(() => {
-        setProgress((prev) => {
-          if (prev < 90) return prev + Math.floor(Math.random() * 5) + 2;
-          return prev;
-        });
-      }, 200);
-    }
-    return () => clearInterval(timer);
-  }, [mode]);
+    if (!outUrl) return;
+    return () => URL.revokeObjectURL(outUrl);
+  }, [outUrl]);
 
   const handleFile = (selectedFile: File) => {
     if (selectedFile.size > 2 * 1024 * 1024 * 1024) {
@@ -59,16 +50,23 @@ export function AudioConvertTool() {
     setFile(null);
     setOutUrl(null);
     setMode('empty');
-    setProgress(0);
+    setProgress(undefined);
   };
 
   const handleConvert = async () => {
-    if (!file) return;
+    if (!file || mode === 'loading' || mode === 'processing' || mode === 'finalizing') return;
     setMode('loading');
-    setProgress(0);
+    setProgress(undefined);
     
+    const ffmpeg = ffmpegRef.current;
+    const onProgress = ({ progress }: { progress: number }) => {
+      if (Number.isFinite(progress) && progress >= 0) {
+        setProgress((previous) => Math.max(previous ?? 0, Math.min(100, progress * 100)));
+      }
+    };
+    let inputName: string | undefined;
+    let outputName: string | undefined;
     try {
-      const ffmpeg = ffmpegRef.current;
       
       if (!ffmpeg.loaded) {
         const baseURL = "https://unpkg.com/@ffmpeg/core@0.12.6/dist/esm";
@@ -80,12 +78,10 @@ export function AudioConvertTool() {
       
       setMode('processing');
       
-      ffmpeg.on("progress", ({ progress }) => {
-        setProgress(progress * 100);
-      });
-      
-      const inputName = 'input' + file.name.substring(file.name.lastIndexOf('.'));
-      const outputName = 'output.' + format.toLowerCase();
+      ffmpeg.on("progress", onProgress);
+
+      inputName = 'input' + file.name.substring(file.name.lastIndexOf('.'));
+      outputName = 'output.' + format.toLowerCase();
       
       await ffmpeg.writeFile(inputName, await fetchFile(file));
       
@@ -100,7 +96,9 @@ export function AudioConvertTool() {
       }
       args.push(outputName);
       
-      await ffmpeg.exec(args);
+      const exitCode = await ffmpeg.exec(args);
+      if (exitCode !== 0) throw new Error("Conversion failed");
+      setMode('finalizing');
       
       const data = (await ffmpeg.readFile(outputName)) as Uint8Array;
       
@@ -115,6 +113,11 @@ export function AudioConvertTool() {
     } catch (err) {
       console.error(err);
       setMode('error');
+    } finally {
+      ffmpeg.off("progress", onProgress);
+      if (ffmpeg.loaded) {
+        await Promise.allSettled([inputName, outputName].filter((value): value is string => !!value).map((name) => ffmpeg.deleteFile(name)));
+      }
     }
   };
   
@@ -155,7 +158,7 @@ export function AudioConvertTool() {
                  fileName={file?.name} 
                  fileMeta={file ? `${formatBytes(file.size)} - ${fileExt}` : undefined} 
                  onFileSelect={handleFile}
-                 onReset={handleReset}
+                 onReset={mode !== 'loading' && mode !== 'processing' && mode !== 'finalizing' ? handleReset : undefined}
                  accept="audio/*"
                  label="Drop an audio file here, or"
                  acceptedTypesLabel="MP3, WAV, AAC, FLAC, OGG"
@@ -219,22 +222,13 @@ export function AudioConvertTool() {
                   </>
                 )}
 
-                {mode === 'loading' && (
-                  <>
-                    <ProgressBar value={progress} label="Loading converter engine…" valueLabel="ffmpeg.wasm" />
-                    <div className="font-mono text-[11.5px] text-[#111111]/55 mt-1">
-                      Fetching the WebAssembly decoder (~30 MB, cached after first run).
-                    </div>
-                  </>
-                )}
-
-                {mode === 'processing' && (
-                  <>
-                    <ProgressBar value={progress} label="Converting…" />
-                    <div className="font-mono text-[11.5px] text-[#111111]/55 mt-1">
-                      Encoding audio track to {format} - {format !== 'WAV' ? `${quality} kbps` : 'Lossless'}
-                    </div>
-                  </>
+                {(mode === 'loading' || mode === 'processing' || mode === 'finalizing') && (
+                  <ConversionProgress
+                    steps={["Loading converter", "Converting audio", "Preparing download"]}
+                    currentStep={mode === 'loading' ? 0 : mode === 'processing' ? 1 : 2}
+                    percent={mode === 'processing' ? progress : undefined}
+                    detail={mode === 'loading' ? "The converter may need an internet connection to load the first time." : `Output format: ${format}. Keep this tab open.`}
+                  />
                 )}
 
                 {mode === 'success' && (

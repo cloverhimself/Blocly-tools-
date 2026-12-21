@@ -1,22 +1,43 @@
+import { lazy, Suspense, useRef, useState } from "react";
+import { ArrowDown, ArrowUp, Check, Download, Eye, EyeOff, X } from "lucide-react";
+import { ConversionProgress } from "../components/ConversionProgress";
 import { MultiFilePicker } from "../components/MultiFilePicker";
-import { useState } from "react";
 import { ToolLayout } from "../components/ToolLayout";
-import { Download, Loader2, X, ArrowUp, ArrowDown } from "lucide-react";
 import { downloadBlob } from "../lib/pdf";
 import { PrivacyNote } from "./ImageToPdfTool";
 
+const MergePdfPreview = lazy(() => import("../components/MergePdfPreview"));
+const steps = ["Opening PDFs", "Putting pages together", "Getting download ready"];
+const iconButton = "grid size-11 shrink-0 place-items-center rounded-lg text-[#154C9D] hover:bg-[#E8F2FF] disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#154C9D]";
+
+type FileEntry = { id: number; file: File };
+type Working = { step: number; detail?: string };
+type Result = { blob: Blob; totalPages: number };
+
 export function MergePdfTool() {
-  const [files, setFiles] = useState<File[]>([]);
-  const [busy, setBusy] = useState(false);
+  const nextId = useRef(0);
+  const working = useRef(false);
+  const [files, setFiles] = useState<FileEntry[]>([]);
+  const [openPreview, setOpenPreview] = useState<number>();
+  const [progress, setProgress] = useState<Working>();
+  const [result, setResult] = useState<Result>();
   const [error, setError] = useState<string | null>(null);
 
   const add = (list: FileList | null) => {
-    if (!list) return;
+    if (!list?.length || working.current) return;
     const pdfs = Array.from(list).filter((file) => file.name.toLowerCase().endsWith(".pdf"));
-    setFiles((prev) => [...prev, ...pdfs]);
-    setError(pdfs.length === list.length ? null : "Only PDF files can be added here.");
+    if (pdfs.length) {
+      const entries = pdfs.map((file) => ({ file, id: nextId.current++ }));
+      setFiles((prev) => [...prev, ...entries]);
+      setResult(undefined);
+    }
+    setError(pdfs.length === list.length ? null : "Choose files that end in .pdf. Other file types were not added.");
   };
-  const move = (i: number, dir: -1 | 1) =>
+
+  const move = (i: number, dir: -1 | 1) => {
+    if (working.current) return;
+    setResult(undefined);
+    setError(null);
     setFiles((prev) => {
       const next = [...prev];
       const j = i + dir;
@@ -24,28 +45,46 @@ export function MergePdfTool() {
       [next[i], next[j]] = [next[j], next[i]];
       return next;
     });
-  const remove = (i: number) => setFiles((prev) => prev.filter((_, idx) => idx !== i));
+  };
+
+  const remove = (id: number) => {
+    if (working.current) return;
+    setFiles((prev) => prev.filter((entry) => entry.id !== id));
+    if (openPreview === id) setOpenPreview(undefined);
+    setResult(undefined);
+    setError(null);
+  };
 
   const merge = async () => {
-    if (files.length < 2) {
-      setError("Add at least two PDF files to merge.");
-      return;
-    }
-    setBusy(true);
+    if (files.length < 2 || working.current) return;
+    working.current = true;
+    setResult(undefined);
     setError(null);
+    setOpenPreview(undefined);
+    setProgress({ step: 0 });
+
+    let failedFile: string | undefined;
     try {
       const { PDFDocument } = await import("pdf-lib");
       const out = await PDFDocument.create();
-      for (const file of files) {
+      for (const [index, { file }] of files.entries()) {
+        failedFile = file.name;
+        setProgress({ step: 1, detail: `Adding file ${index + 1} of ${files.length}: ${file.name}` });
         const src = await PDFDocument.load(await file.arrayBuffer());
         const pages = await out.copyPages(src, src.getPageIndices());
         pages.forEach((p) => out.addPage(p));
       }
-      downloadBlob(new Blob([await out.save()], { type: "application/pdf" }), "merged.pdf");
-    } catch (e: any) {
-      setError(e?.message || "Could not merge these PDFs. One may be encrypted or corrupted.");
+      failedFile = undefined;
+      setProgress({ step: 2, detail: "Saving the combined PDF." });
+      const blob = new Blob([await out.save()], { type: "application/pdf" });
+      setResult({ blob, totalPages: out.getPageCount() });
+    } catch {
+      setError(failedFile
+        ? `Couldn’t merge “${failedFile}”. Open it to check that it works, unlock it if it needs a password, then remove it and add a working copy.`
+        : "Couldn’t save the combined PDF. Try again with fewer or smaller files.");
     } finally {
-      setBusy(false);
+      working.current = false;
+      setProgress(undefined);
     }
   };
 
@@ -55,38 +94,81 @@ export function MergePdfTool() {
       description="Combine multiple PDF files into one, in any order you like, privately in your browser."
       category="PDF Tools"
     >
-      <div className="max-w-3xl mx-auto space-y-6">
+      <div className="max-w-3xl mx-auto space-y-5">
         <PrivacyNote />
 
-        <MultiFilePicker accept=".pdf,application/pdf" label="Choose PDF files" hint="Add two or more PDFs" onSelect={add} />
+        <fieldset disabled={!!progress} className="min-w-0 disabled:opacity-60">
+          <MultiFilePicker accept=".pdf,application/pdf" label={files.length ? "Add PDF files" : "Choose PDF files"}
+            hint={files.length ? `${files.length} added. You can add more.` : "Choose at least two PDF files."} onSelect={add} />
+        </fieldset>
 
         {files.length > 0 && (
-          <div className="space-y-2">
-            {files.map((f, i) => (
-              <div key={i} className="flex items-center gap-3 p-2.5 border border-[#111111]/10 rounded-sm bg-white">
-                <span className="font-mono text-xs text-[#111111]/40 w-6 text-center">{i + 1}</span>
-                <span className="flex-1 truncate text-sm">{f.name}</span>
-                <button onClick={() => move(i, -1)} disabled={i === 0} aria-label={`Move ${f.name} up`} className="grid size-10 place-items-center rounded-md disabled:opacity-30 hover:bg-[#E8F2FF]"><ArrowUp className="w-4 h-4" /></button>
-                <button onClick={() => move(i, 1)} disabled={i === files.length - 1} aria-label={`Move ${f.name} down`} className="grid size-10 place-items-center rounded-md disabled:opacity-30 hover:bg-[#E8F2FF]"><ArrowDown className="w-4 h-4" /></button>
-                <button onClick={() => remove(i)} aria-label={`Remove ${f.name}`} className="grid size-10 place-items-center rounded-md text-[#475569] hover:bg-red-50 hover:text-red-700"><X className="w-4 h-4" /></button>
-              </div>
-            ))}
-          </div>
+          <section className="space-y-3" aria-label="PDFs in merge order">
+            <div>
+              <h2 className="font-semibold text-[#24364B]">Check your order</h2>
+              <p className="mt-1 text-sm text-[#405872]">The files below will be joined from top to bottom. Open a preview to check the pages.</p>
+            </div>
+            <ol className="space-y-2">
+              {files.map(({ file, id }, i) => (
+                <li key={id} className="rounded-xl border border-[#D4E0EC] bg-white p-2.5 sm:p-3">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <div className="flex min-w-[9rem] flex-1 items-center gap-2">
+                      <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[#EAF3FF] text-sm font-semibold text-[#154C9D]" aria-hidden="true">{i + 1}</span>
+                      <span className="min-w-0 break-words text-sm font-medium text-[#24364B]" title={file.name}>{file.name}</span>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <button type="button" onClick={() => setOpenPreview(openPreview === id ? undefined : id)} disabled={!!progress}
+                        aria-label={`${openPreview === id ? "Hide" : "Preview"} ${file.name}`} aria-expanded={openPreview === id}
+                        className={iconButton + " w-auto gap-1 px-2 text-sm font-semibold flex items-center"}>
+                        {openPreview === id ? <EyeOff aria-hidden="true" className="size-4" /> : <Eye aria-hidden="true" className="size-4" />}
+                        {openPreview === id ? "Hide" : "Preview"}
+                      </button>
+                      <button type="button" onClick={() => move(i, -1)} disabled={!!progress || i === 0} aria-label={`Move ${file.name} up`} className={iconButton}><ArrowUp aria-hidden="true" className="size-4" /></button>
+                      <button type="button" onClick={() => move(i, 1)} disabled={!!progress || i === files.length - 1} aria-label={`Move ${file.name} down`} className={iconButton}><ArrowDown aria-hidden="true" className="size-4" /></button>
+                      <button type="button" onClick={() => remove(id)} disabled={!!progress} aria-label={`Remove ${file.name}`}
+                        className={iconButton + " text-[#475569] hover:bg-red-50 hover:text-red-700"}><X aria-hidden="true" className="size-4" /></button>
+                    </div>
+                  </div>
+                  {openPreview === id && <div className="mt-3">
+                    <Suspense fallback={<p role="status" className="px-2 py-3 text-sm text-[#405872]">Opening preview…</p>}>
+                      <MergePdfPreview file={file} />
+                    </Suspense>
+                  </div>}
+                </li>
+              ))}
+            </ol>
+          </section>
         )}
 
-        {error && <div role="alert" className="bg-red-50 text-red-600 p-4 rounded-sm border border-red-100 text-sm">{error}</div>}
+        {error && <div role="alert" className="break-words rounded-lg border border-red-100 bg-red-50 p-4 text-sm text-[#8B2620]">{error}</div>}
 
-        {files.length > 0 && (
-          <button
-            onClick={merge}
-            disabled={busy}
-            className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-[#FFD400] text-[#111111] font-bold rounded-sm hover:brightness-95 transition disabled:opacity-50"
-          >
-            {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : <Download className="w-5 h-5" />}
-            Merge {files.length} PDFs
-          </button>
+        {progress && <ConversionProgress steps={steps} currentStep={progress.step} detail={progress.detail} />}
+
+        {result ? (
+          <section className="rounded-xl border border-[#B6D7C5] bg-[#F0FBF5] p-4 sm:p-5">
+            <p role="status" className="flex items-center gap-2 font-semibold text-[#155C3A]"><Check aria-hidden="true" size={18} /> Your merged PDF is ready</p>
+            <p className="mb-4 mt-1 text-sm text-[#365948]">merged.pdf · {result.totalPages} {result.totalPages === 1 ? "page" : "pages"} · {formatSize(result.blob.size)}</p>
+            <button type="button" onClick={() => downloadBlob(result.blob, "merged.pdf")}
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#1555B3] px-4 py-3 font-semibold text-white hover:bg-[#124797] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#154C9D]">
+              <Download aria-hidden="true" className="size-5" /> Download merged PDF
+            </button>
+          </section>
+        ) : files.length > 0 && !progress && (
+          <div className="space-y-2">
+            {files.length === 1 && <p className="text-sm text-[#405872]">Add one more PDF to start.</p>}
+            <button type="button" onClick={merge} disabled={files.length < 2}
+              className="flex min-h-12 w-full items-center justify-center rounded-lg bg-[#1555B3] px-4 py-3 font-semibold text-white hover:bg-[#124797] disabled:bg-[#E1E8F2] disabled:text-[#526278] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#154C9D]">
+              {files.length < 2 ? "Merge PDFs" : `Merge ${files.length} PDFs`}
+            </button>
+          </div>
         )}
       </div>
     </ToolLayout>
   );
+}
+
+function formatSize(bytes: number) {
+  return bytes >= 1024 * 1024
+    ? `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+    : `${Math.max(0.1, bytes / 1024).toFixed(1)} KB`;
 }
