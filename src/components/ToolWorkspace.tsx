@@ -5,7 +5,6 @@ import { toolComponentSlugs } from '../next/toolSlugs';
 import { toolId } from '../lib/toolId';
 import { TopNav } from './TopNav';
 import { Footer } from './Footer';
-import { OfflineToolStatus } from './OfflineTools';
 
 const availableRoutes = new Set(toolComponentSlugs.map((slug) => `/tools/${slug}`));
 const tools = Object.values(toolRegistry).filter((tool) => tool.status !== 'deprecated' && availableRoutes.has(tool.route));
@@ -92,7 +91,6 @@ export function ToolWorkspace({ slug, children }: { slug: string; children: Reac
           </nav>
         </div>
         <main className="min-w-0 w-full min-h-[70vh] print:min-h-0">
-          <div className="mx-1 mb-2 lg:mx-5 print:hidden"><OfflineToolStatus slug={slug} /></div>
           <details key={slug} className="mx-1 mt-1 rounded-xl border border-[#C8D9EE] bg-white lg:mx-5 print:hidden">
             <summary className={`flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl px-4 text-[15px] font-semibold text-[#154C9D] [&::-webkit-details-marker]:hidden ${focus}`}>
               <CircleHelp size={19} aria-hidden="true" /> How to use this tool <ChevronDown size={16} aria-hidden="true" className="ml-auto" />

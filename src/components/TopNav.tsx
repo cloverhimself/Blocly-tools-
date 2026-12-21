@@ -1,4 +1,3 @@
-import { OfflineToolsLink } from "./OfflineTools";
 import { Info, X, Monitor, Smartphone, Apple, Globe } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { useI18n, LANGS } from "../lib/i18n";
@@ -64,7 +63,7 @@ export function TopNav() {
           </a>
 
           <nav className="flex items-center gap-2.5 sm:gap-7">
-            <OfflineToolsLink className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md text-[13px] font-semibold text-[#154C9D] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2" />
+            <a href="/" className="hidden min-h-11 items-center text-[12px] uppercase tracking-[0.08em] text-[#6B7280] hover:text-[#0A0A0A] sm:inline-flex">Tools</a>
 
             <a
               href="/#popular-office-tools"
@@ -127,7 +126,7 @@ export function TopNav() {
 
             <div className="p-6 overflow-y-auto space-y-6">
               <p className="text-[14px] text-[#111111]/80 leading-relaxed font-medium">
-                Add BTools to your home screen or desktop to open it like an app. Save Image Resize and Merge PDF from Offline tools to use them without a connection. Other tools need internet to open.
+                Add BTools to your home screen or desktop to open it like an app.
               </p>
 
               <div className="space-y-3 bg-[#F8FAFC] p-4 border border-[#E5E7EB] rounded-xl">
@@ -156,6 +155,9 @@ export function TopNav() {
                   In Safari, tap Share and choose Add to Home Screen.
                 </p>
               </div>
+              <a href="/offline" className="inline-flex min-h-11 items-center rounded-lg text-sm font-medium text-[#154C9D] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">
+                Set up access without internet
+              </a>
             </div>
           </div>
       </dialog>
