@@ -1,7 +1,8 @@
+import { ConversionProgress } from "../components/ConversionProgress";
 import { useState } from "react";
 import { ToolLayout } from "../components/ToolLayout";
 import { Dropzone, type DropzoneState } from "../components/Dropzone";
-import { Presentation, Download, Loader2, AlertCircle } from "lucide-react";
+import { Presentation, Download, AlertCircle } from "lucide-react";
 
 // PowerPoint stores positions in EMUs (English Metric Units). 1 point = 12700 EMU.
 const EMU_PER_PT = 12700;
@@ -223,7 +224,7 @@ export function PowerPointToPdfTool() {
           fileName={fileName}
           fileMeta={state === "done" ? "Converted to PDF" : state === "file" ? "Converting…" : undefined}
           onFileSelect={handleFile}
-          onReset={reset}
+          onReset={state === "file" ? undefined : reset}
           accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"
           label="Drop a .pptx file here, or"
           acceptedTypesLabel="PPTX (PowerPoint 2007+)"
@@ -234,11 +235,7 @@ export function PowerPointToPdfTool() {
           <div className="bg-red-50 text-red-600 p-4 rounded-sm border border-red-100 text-sm">{error}</div>
         )}
 
-        {state === "file" && (
-          <div className="flex items-center justify-center gap-2 text-sm text-[#111111]/70">
-            <Loader2 className="w-4 h-4 animate-spin" /> Converting your presentation…
-          </div>
-        )}
+        {state === "file" && <ConversionProgress steps={["Converting presentation"]} currentStep={0} detail="Keep this tab open until the PDF is ready." />}
 
         {state === "done" && pdfUrl && (
           <a

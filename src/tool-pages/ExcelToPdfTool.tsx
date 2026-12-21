@@ -1,4 +1,5 @@
 "use client";
+import { ConversionProgress } from "../components/ConversionProgress";
 
 import { useState } from "react";
 import { ToolLayout } from "../components/ToolLayout";
@@ -81,7 +82,7 @@ export function ExcelToPdfTool() {
           fileName={file?.name}
           fileMeta={file ? "Ready to convert" : undefined}
           onFileSelect={(f) => { setFile(f); setError(null); }}
-          onReset={() => setFile(null)}
+          onReset={busy ? undefined : () => setFile(null)}
           accept=".xlsx,.xls,.csv"
           label="Drop an Excel or CSV file here, or"
           acceptedTypesLabel="XLSX · XLS · CSV"
@@ -92,6 +93,8 @@ export function ExcelToPdfTool() {
             <Download className="w-4 h-4" /> {busy ? "Creating PDF..." : "Convert & download PDF"}
           </button>
         )}
+        {busy && <ConversionProgress steps={["Creating PDF"]} currentStep={0} detail="Keep this tab open until the file is ready." />}
+
         {error && <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-red-700 text-[14px]">{error}</div>}
       </div>
     </ToolLayout>

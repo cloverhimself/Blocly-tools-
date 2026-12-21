@@ -1,3 +1,4 @@
+import { ConversionProgress } from "../components/ConversionProgress";
 import { useState } from "react";
 import { ToolLayout } from "../components/ToolLayout";
 import { Dropzone, type DropzoneState } from "../components/Dropzone";
@@ -96,7 +97,7 @@ export function SpreadsheetConverterTool() {
           fileName={fileName}
           fileMeta={state === "done" ? "Converted" : state === "file" ? "Ready to convert" : undefined}
           onFileSelect={onFile}
-          onReset={reset}
+          onReset={busy ? undefined : reset}
           accept=".xlsx,.xls,.csv,.ods,.tsv,.txt"
           label="Drop a spreadsheet here, or"
           acceptedTypesLabel="XLSX · XLS · CSV · ODS · TSV"
@@ -111,6 +112,7 @@ export function SpreadsheetConverterTool() {
               </span>
               <select
                 value={outFmt}
+                disabled={busy}
                 onChange={(e) => setOutFmt(e.target.value as OutFmt)}
                 className="w-full px-4 py-3 border border-[#111111]/15 rounded-sm bg-white focus:outline-none focus:border-[#FFD400]"
               >
@@ -126,7 +128,7 @@ export function SpreadsheetConverterTool() {
               disabled={busy || !buffer}
               className="px-6 py-3 bg-[#111111] text-white font-semibold rounded-sm hover:bg-[#111111]/90 transition disabled:opacity-50 flex items-center justify-center gap-2 min-w-[140px]"
             >
-              {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : "Convert"}
+              {busy ? <Loader2 className="w-5 h-5 motion-safe:animate-spin" /> : "Convert"}
             </button>
           </div>
         )}
@@ -136,6 +138,8 @@ export function SpreadsheetConverterTool() {
             CSV holds a single sheet - only the first sheet is exported. Use XLSX/ODS to keep every sheet.
           </p>
         )}
+
+        {busy && <ConversionProgress steps={["Converting spreadsheet"]} currentStep={0} detail="Keep this tab open until the file is ready." />}
 
         {error && (
           <div className="bg-red-50 text-red-600 p-4 rounded-sm border border-red-100 text-sm">{error}</div>

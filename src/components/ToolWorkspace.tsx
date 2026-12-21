@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { ArrowLeft, ChevronDown, CircleHelp, Search } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { CATEGORY_ORDER, toolRegistry } from '../registry/tools';
@@ -6,6 +5,7 @@ import { toolComponentSlugs } from '../next/toolSlugs';
 import { toolId } from '../lib/toolId';
 import { TopNav } from './TopNav';
 import { Footer } from './Footer';
+import { OfflineToolStatus } from './OfflineTools';
 
 const availableRoutes = new Set(toolComponentSlugs.map((slug) => `/tools/${slug}`));
 const tools = Object.values(toolRegistry).filter((tool) => tool.status !== 'deprecated' && availableRoutes.has(tool.route));
@@ -35,6 +35,7 @@ export function ToolWorkspace({ slug, children }: { slug: string; children: Reac
   const [disabled, setDisabled] = useState<Set<string>>(new Set());
 
   useEffect(() => {
+    if (!navigator.onLine) return;
     let active = true;
     import('../lib/analytics').then(({ fetchDisabledTools }) => fetchDisabledTools())
       .then((value) => { if (active) setDisabled(value); }).catch(() => {});
@@ -55,9 +56,9 @@ export function ToolWorkspace({ slug, children }: { slug: string; children: Reac
       <div className="sticky top-0 z-40 print:hidden"><TopNav /></div>
       <div className="mx-auto grid w-full max-w-[1540px] flex-1 items-start gap-y-4 px-4 pt-4 sm:px-6 lg:grid-cols-[228px_minmax(0,1fr)] lg:gap-x-5 lg:pt-7 print:block print:max-w-none print:p-0">
         <div className="min-w-0 lg:sticky lg:top-[76px] print:hidden">
-          <Link href="/" className={`mb-3 inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-[15px] font-semibold text-[#154C9D] hover:bg-[#E9F2FF] ${focus}`}>
+          <a href="/" className={`mb-3 inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-[15px] font-semibold text-[#154C9D] hover:bg-[#E9F2FF] ${focus}`}>
             <ArrowLeft size={19} aria-hidden="true" /> Back to all tools
-          </Link>
+          </a>
           <button type="button" aria-expanded={mobileOpen} aria-controls="tool-switcher"
             onClick={() => setMobileOpen(!mobileOpen)}
             className={`flex min-h-11 w-full items-center justify-between rounded-lg border border-[#B6CCE8] bg-white px-4 text-left font-semibold lg:hidden ${focus}`}>
@@ -78,11 +79,11 @@ export function ToolWorkspace({ slug, children }: { slug: string; children: Reac
                 <ul>
                   {entries.map((tool) => (
                     <li key={tool.id}>
-                      <Link href={tool.route} prefetch={false} aria-current={tool.route === route ? 'page' : undefined}
+                      <a href={tool.route} aria-current={tool.route === route ? 'page' : undefined}
                         onClick={() => { setMobileOpen(false); setQuery(''); }}
                         className={`flex min-h-11 items-center rounded-md px-2 text-[15px] leading-snug ${focus} ${tool.route === route ? 'bg-[#E8F1FF] font-semibold text-[#154C9D]' : 'text-[#24364B] hover:bg-[#F1F6FD]'}`}>
                         {tool.name}
-                      </Link>
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -91,6 +92,7 @@ export function ToolWorkspace({ slug, children }: { slug: string; children: Reac
           </nav>
         </div>
         <main className="min-w-0 w-full min-h-[70vh] print:min-h-0">
+          <div className="mx-1 mb-2 lg:mx-5 print:hidden"><OfflineToolStatus slug={slug} /></div>
           <details key={slug} className="mx-1 mt-1 rounded-xl border border-[#C8D9EE] bg-white lg:mx-5 print:hidden">
             <summary className={`flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl px-4 text-[15px] font-semibold text-[#154C9D] [&::-webkit-details-marker]:hidden ${focus}`}>
               <CircleHelp size={19} aria-hidden="true" /> How to use this tool <ChevronDown size={16} aria-hidden="true" className="ml-auto" />
