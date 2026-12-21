@@ -9,11 +9,20 @@ const formats = {
   "word-pdf": { accept: ".docx,.doc", types: "Word documents (.docx or .doc)", output: "pdf", intent: "Convert to PDF" },
   "excel-csv": { accept: ".xlsx,.xls", types: "Excel spreadsheets (.xlsx or .xls)", output: "csv", intent: "Convert to CSV" },
 } as const;
+const converterOrigin = process.env.NEXT_PUBLIC_DOCUMENT_CONVERTER_URL?.replace(/\/+$/, "");
+const maxUploadBytes = 10 * 1024 * 1024;
 const steps = ["Uploading file", "Converting file", "Preparing download"];
 const primary = "flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1555B3] px-5 py-3 text-center text-base font-semibold text-white hover:bg-[#113F86] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1555B3]";
 
-function responseError(code: number) {
+const descriptions = {
+  "pdf-word": "Turn selectable PDF text into an editable Word document. Scans, images and complex layouts are not preserved.",
+  "word-pdf": "Turn a Word document into a PDF you can download and share.",
+  "excel-csv": "Export the first Excel sheet as a CSV. Formulas and formatting are not included.",
+} as const;
+
+function responseError(code: number, type: keyof typeof formats) {
   if (code === 413) return "This file is too large for the online converter. Try a smaller copy.";
+  if (code === 422 && type === "pdf-word") return "No usable text could be extracted. If this is a scanned or password-protected PDF, unlock it or use a copy with selectable text.";
   if (code === 400 || code === 415 || code === 422) return "This file couldn’t be read. Check that it opens on your device and try the correct file type.";
   if (code === 429) return "The converter is busy. Wait a minute and try again.";
   return "The online converter is unavailable right now. Try again later.";
@@ -27,10 +36,9 @@ export function FileConversionTool({ title, type }: { title: string; type: keyof
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   const [step, setStep] = useState(0);
   const [uploadPercent, setUploadPercent] = useState<number>();
-  const [targetFormat, setTargetFormat] = useState<"docx" | "doc">("docx");
   const request = useRef<XMLHttpRequest | null>(null);
   const objectUrl = useRef<string | null>(null);
-  const extension = type === "pdf-word" ? targetFormat : format.output;
+  const extension = format.output;
 
   useEffect(() => () => {
     const xhr = request.current;
@@ -47,13 +55,14 @@ export function FileConversionTool({ title, type }: { title: string; type: keyof
 
   function select(next: File | null) {
     clearDownload();
-    setError("");
     setFile(next);
-    setStatus(next ? "selected" : "empty");
+    const tooLarge = !!next && next.size > maxUploadBytes;
+    setError(tooLarge ? "This file is over 10 MB. Use a smaller copy and choose it again." : "");
+    setStatus(tooLarge ? "error" : next ? "selected" : "empty");
   }
 
   function convert() {
-    if (!file || request.current) return;
+    if (!file || file.size > maxUploadBytes || request.current) return;
     clearDownload();
     setError("");
     setStep(0);
@@ -62,7 +71,7 @@ export function FileConversionTool({ title, type }: { title: string; type: keyof
 
     const formData = new FormData();
     formData.append("file", file);
-    if (type === "pdf-word") formData.append("targetFormat", targetFormat);
+    if (type === "pdf-word") formData.append("targetFormat", "docx");
     const xhr = new XMLHttpRequest();
     request.current = xhr;
     const active = () => request.current === xhr;
@@ -81,7 +90,7 @@ export function FileConversionTool({ title, type }: { title: string; type: keyof
     });
     xhr.addEventListener("load", () => {
       if (!active()) return;
-      if (xhr.status < 200 || xhr.status >= 300) return fail(responseError(xhr.status));
+      if (xhr.status < 200 || xhr.status >= 300) return fail(responseError(xhr.status, type));
       const output = xhr.response as Blob | null;
       const contentType = (xhr.getResponseHeader("content-type") ?? "").toLowerCase();
       if (!output?.size || contentType.includes("text/html") || contentType.includes("application/json") || contentType.includes("+json")) {
@@ -96,7 +105,7 @@ export function FileConversionTool({ title, type }: { title: string; type: keyof
     xhr.addEventListener("error", () => fail("Couldn’t reach the converter. Check your internet connection and try again."));
     xhr.addEventListener("timeout", () => fail("The converter took too long. Try again with a smaller file."));
     try {
-      xhr.open("POST", `/api/v1/convert/${type}`);
+      xhr.open("POST", `${converterOrigin || ""}/api/v1/convert/${type}`);
       xhr.timeout = 120_000;
       xhr.responseType = "blob";
       xhr.send(formData);
@@ -106,8 +115,11 @@ export function FileConversionTool({ title, type }: { title: string; type: keyof
   }
 
   return (
-    <ToolLayout title={title} description="This tool sends your file to the online converter and needs an internet connection." category="File Conversion">
+    <ToolLayout title={title} description={descriptions[type]} category="File Conversion">
       <div className="grid gap-5">
+        <p className="rounded-xl border border-[#D6E2F1] bg-white px-4 py-3 text-sm text-[#334155]">
+          This tool needs internet and sends your selected file to the conversion service. File limit: 10 MB.
+        </p>
         <Dropzone state={!file ? "empty" : status === "success" ? "done" : "file"} fileName={file?.name}
           onFileSelect={(next) => select(next)} onReset={status !== "converting" ? () => select(null) : undefined}
           accept={format.accept} acceptedTypesLabel={format.types} icon={Cloud}
@@ -116,15 +128,7 @@ export function FileConversionTool({ title, type }: { title: string; type: keyof
         {(status === "selected" || status === "error") && (
           <div className="grid gap-4 rounded-2xl border border-[#D6E2F1] bg-white p-4 sm:p-5">
             {error && <p role="alert" className="rounded-xl border border-[#F2BBBB] bg-[#FFF2F2] p-4 text-[#8E2424]">{error}</p>}
-            {type === "pdf-word" && <label className="grid max-w-sm gap-2 font-semibold text-[#12233A]">
-              Word file format
-              <select value={targetFormat} onChange={(event) => setTargetFormat(event.target.value === "doc" ? "doc" : "docx")}
-                className="min-h-12 rounded-xl border border-[#A9BFD9] px-3 font-normal">
-                <option value="docx">.docx (recommended)</option>
-                <option value="doc">.doc (older versions of Word)</option>
-              </select>
-            </label>}
-            <button type="button" onClick={convert} className={primary}>{status === "error" ? "Try conversion again" : format.intent}</button>
+            <button type="button" onClick={convert} disabled={!!file && file.size > maxUploadBytes} className={primary + " disabled:bg-[#E1E8F2] disabled:text-[#526278]"}>{status === "error" ? "Try conversion again" : format.intent}</button>
           </div>
         )}
 
