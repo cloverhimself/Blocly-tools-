@@ -1,6 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Providers } from "./providers";
 import "../src/index.css";
+
+export const viewport: Viewport = { themeColor: "#146bff" };
 
 export const metadata: Metadata = {
   title: "Blocly Tools - Free Online Tools for Everyday Work",
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
   icons: {
     icon: "/logo.svg",
     shortcut: "/logo.svg",
-    apple: "/logo.svg",
+    apple: { url: "/app-icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
   },
   twitter: {
     card: "summary",

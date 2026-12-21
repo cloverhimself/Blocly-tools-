@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { TopNav } from "../components/TopNav";
-import { Footer } from "../components/Footer";
 import { faker } from "@faker-js/faker";
 import { Copy, Download, RefreshCw, Webhook, Check } from "lucide-react";
 
@@ -227,9 +225,9 @@ export function MockApiGeneratorTool() {
   };
 
   return (
-    <div className="w-full min-h-screen bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
-      <TopNav />
-      <main className="flex-1 max-w-7xl w-full mx-auto px-5 py-10 md:py-14">
+    <div className="w-full bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
+
+      <div className="flex-1 max-w-7xl w-full mx-auto px-5 py-10 md:py-14">
         <div className="max-w-2xl">
           <h1 className="m-0 font-extrabold text-3xl md:text-4xl tracking-[-0.03em]">Mock API Generator</h1>
           <p className="mt-3 text-[16px] text-[#111111]/60 leading-relaxed">
@@ -305,8 +303,8 @@ export function MockApiGeneratorTool() {
             />
           </div>
         </div>
-      </main>
-      <Footer />
+      </div>
+
     </div>
   );
 }

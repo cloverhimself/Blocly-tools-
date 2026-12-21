@@ -1,6 +1,7 @@
+import { MultiFilePicker } from "../components/MultiFilePicker";
 import { useState } from "react";
 import { ToolLayout } from "../components/ToolLayout";
-import { ImagePlus, Download, Loader2, AlertCircle, X, ArrowUp, ArrowDown } from "lucide-react";
+import { Download, Loader2, AlertCircle, X, ArrowUp, ArrowDown } from "lucide-react";
 import { downloadBlob } from "../lib/pdf";
 
 export function ImageToPdfTool() {
@@ -69,14 +70,7 @@ export function ImageToPdfTool() {
       <div className="max-w-3xl mx-auto space-y-6">
         <PrivacyNote />
 
-        <label className="block w-full min-h-[180px] flex flex-col items-center justify-center gap-3 bg-[#FAFAFA] border-2 border-dashed border-[#111111] rounded-sm cursor-pointer p-8 hover:bg-[#111111]/5 transition-colors">
-          <ImagePlus className="w-10 h-10" strokeWidth={1.5} />
-          <span className="font-semibold">
-            Click to add images <span className="text-[#111111]/50">(you can add more later)</span>
-          </span>
-          <span className="font-mono text-[11.5px] text-[#111111]/55">JPG, PNG, WebP</span>
-          <input type="file" multiple accept="image/*" className="hidden" onChange={(e) => addFiles(e.target.files)} />
-        </label>
+        <MultiFilePicker accept="image/*" label="Choose images" hint="JPG, PNG or WebP. You can add more later." onSelect={addFiles} />
 
         {files.length > 0 && (
           <div className="space-y-2">
@@ -84,15 +78,15 @@ export function ImageToPdfTool() {
               <div key={i} className="flex items-center gap-3 p-2.5 border border-[#111111]/10 rounded-sm bg-white">
                 <span className="font-mono text-xs text-[#111111]/40 w-6 text-center">{i + 1}</span>
                 <span className="flex-1 truncate text-sm">{f.name}</span>
-                <button onClick={() => move(i, -1)} disabled={i === 0} className="p-1 disabled:opacity-20 hover:text-[#FFD400]"><ArrowUp className="w-4 h-4" /></button>
-                <button onClick={() => move(i, 1)} disabled={i === files.length - 1} className="p-1 disabled:opacity-20 hover:text-[#FFD400]"><ArrowDown className="w-4 h-4" /></button>
-                <button onClick={() => remove(i)} className="p-1 text-[#111111]/50 hover:text-red-500"><X className="w-4 h-4" /></button>
+                <button onClick={() => move(i, -1)} disabled={i === 0} aria-label={`Move ${f.name} up`} className="grid size-10 place-items-center rounded-md disabled:opacity-30 hover:bg-[#E8F2FF]"><ArrowUp className="w-4 h-4" /></button>
+                <button onClick={() => move(i, 1)} disabled={i === files.length - 1} aria-label={`Move ${f.name} down`} className="grid size-10 place-items-center rounded-md disabled:opacity-30 hover:bg-[#E8F2FF]"><ArrowDown className="w-4 h-4" /></button>
+                <button onClick={() => remove(i)} aria-label={`Remove ${f.name}`} className="grid size-10 place-items-center rounded-md text-[#475569] hover:bg-red-50 hover:text-red-700"><X className="w-4 h-4" /></button>
               </div>
             ))}
           </div>
         )}
 
-        {error && <div className="bg-red-50 text-red-600 p-4 rounded-sm border border-red-100 text-sm">{error}</div>}
+        {error && <div role="alert" className="bg-red-50 text-red-600 p-4 rounded-sm border border-red-100 text-sm">{error}</div>}
 
         {files.length > 0 && (
           <button

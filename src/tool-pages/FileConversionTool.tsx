@@ -1,6 +1,4 @@
 import { useState, useEffect } from "react";
-import { TopNav } from "../components/TopNav";
-import { Footer } from "../components/Footer";
 import { Dropzone } from "../components/Dropzone";
 import { Cloud, Download, RefreshCw, FileText } from "lucide-react";
 
@@ -110,14 +108,9 @@ export function FileConversionTool({ title, type }: { title: string, type: 'pdf-
   const dzState = status === 'empty' ? 'empty' : status === 'success' ? 'done' : status === 'error' ? 'error' : 'file';
 
   return (
-    <div className="w-full min-h-screen bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
-      <TopNav />
-      <main className="flex-1 max-w-5xl mx-auto w-full px-5 py-10 md:py-14">
-        <div className="font-mono text-[12px] text-[#111111]/60 mb-6">
-            <a href="/" className="text-[#111111] underline decoration-[#FFD400] decoration-2 underline-offset-2">Tools</a>
-            <span className="text-[#111111]/40 mx-2">/</span>
-            <span className="text-[#111111]">{title}</span>
-        </div>
+    <div className="w-full bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
+
+      <div className="flex-1 max-w-5xl mx-auto w-full px-5 py-10 md:py-14">
 
         <h1 className="m-0 text-[32px] md:text-[38px] font-extrabold tracking-[-0.03em] leading-[1.05] mb-4">
           {title}
@@ -276,8 +269,8 @@ export function FileConversionTool({ title, type }: { title: string, type: 'pdf-
            </div>
         </div>
 
-      </main>
-      <Footer />
+      </div>
+
     </div>
   );
 }

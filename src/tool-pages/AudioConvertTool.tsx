@@ -1,6 +1,4 @@
 import { useState, useRef, useEffect } from "react";
-import { TopNav } from "../components/TopNav";
-import { Footer } from "../components/Footer";
 import { Dropzone, DropzoneState } from "../components/Dropzone";
 import { ProgressBar } from "../components/ProgressBar";
 import { DownloadButton } from "../components/DownloadButton";
@@ -137,18 +135,11 @@ export function AudioConvertTool() {
   const fileExt = file?.name.substring(file.name.lastIndexOf('.') + 1).toUpperCase() || '';
 
   return (
-    <div className="w-full min-h-screen bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
-      <TopNav />
+    <div className="w-full bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
 
-      <main className="flex-1">
+
+      <div className="flex-1">
         <div className="max-w-5xl mx-auto px-5 py-10 md:py-14">
-          <div className="font-mono text-[12px] text-[#111111]/60 mb-6">
-            <a href="/" className="text-[#111111] underline decoration-[#FFD400] decoration-2 underline-offset-2">Tools</a>
-            <span className="text-[#111111]/40 mx-2">/</span>
-            <a href="/" className="text-[#111111] underline decoration-[#FFD400] decoration-2 underline-offset-2">Video & Audio</a>
-            <span className="text-[#111111]/40 mx-2">/</span>
-            <span className="text-[#111111]">Convert Audio</span>
-          </div>
 
           <h1 className="m-0 text-[32px] md:text-[38px] font-extrabold tracking-[-0.03em] leading-[1.05]">
             Convert Audio
@@ -306,9 +297,8 @@ export function AudioConvertTool() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
 
-      <Footer />
     </div>
   );
 }
