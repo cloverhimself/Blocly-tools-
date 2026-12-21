@@ -51,7 +51,7 @@ export function Footer() {
 
         <div className="mt-16 md:mt-24 border-t border-white/10 pt-6">
           <div
-            className="btools-photo-wordmark text-center text-[clamp(78px,15.2vw,250px)] leading-[0.9] tracking-[0.01em] whitespace-nowrap select-none"
+            className="btools-photo-wordmark text-center text-[clamp(58px,15.2vw,250px)] leading-[0.9] tracking-[0.01em] whitespace-nowrap select-none"
             aria-label="BTools"
           >
             BTOOLS.

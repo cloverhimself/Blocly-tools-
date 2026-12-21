@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { TopNav } from "../components/TopNav";
-import { Footer } from "../components/Footer";
 import { jsonToZod } from "json-to-zod";
 import { FileJson, Copy, Check } from "lucide-react";
 
@@ -30,9 +28,9 @@ export function JsonToZodTool() {
   };
 
   return (
-    <div className="w-full min-h-screen bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
-      <TopNav />
-      <main className="flex-1 max-w-7xl mx-auto w-full px-5 py-10 flex flex-col">
+    <div className="w-full bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
+
+      <div className="flex-1 max-w-7xl mx-auto w-full px-5 py-10 flex flex-col">
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 bg-[#FFD400] flex items-center justify-center shadow-[4px_4px_0px_#111111] border-2 border-[#111111]">
@@ -82,8 +80,8 @@ export function JsonToZodTool() {
             />
           </div>
         </div>
-      </main>
-      <Footer />
+      </div>
+
     </div>
   );
 }

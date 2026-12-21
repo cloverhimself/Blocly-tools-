@@ -2,6 +2,7 @@
 
 import { lazy, Suspense, type ComponentType } from "react";
 import dynamic from "next/dynamic";
+import { ToolWorkspace } from "../components/ToolWorkspace";
 import { TopNav } from "../components/TopNav";
 import { Footer } from "../components/Footer";
 import { type ToolComponentSlug } from "./toolSlugs";
@@ -136,7 +137,7 @@ const toolComponents = {
 
 function PageFallback() {
   return (
-    <div className="w-full min-h-screen flex items-center justify-center bg-white">
+    <div className="w-full min-h-[45vh] flex items-center justify-center">
       <div className="btools-loading-shell" role="status" aria-live="polite">
         <div className="btools-spinner" />
         <span className="text-[15px]">Opening tool…</span>
@@ -166,8 +167,10 @@ export function ToolPageClient({ slug }: { slug: string }) {
   const Tool = toolComponents[slug as keyof typeof toolComponents];
   if (!Tool) return <MissingTool />;
   return (
-    <Suspense fallback={<PageFallback />}>
-      <Tool />
-    </Suspense>
+    <ToolWorkspace key={slug} slug={slug}>
+      <Suspense fallback={<PageFallback />}>
+        <Tool />
+      </Suspense>
+    </ToolWorkspace>
   );
 }

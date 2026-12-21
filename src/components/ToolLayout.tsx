@@ -1,6 +1,4 @@
 import React, { useEffect } from 'react';
-import { TopNav } from './TopNav';
-import { Footer } from './Footer';
 
 interface ToolLayoutProps {
   title: string;
@@ -25,22 +23,13 @@ function useToolSeo(title: string, description: string) {
   }, [title, description]);
 }
 
-export function ToolLayout({ title, description, category = 'Developer', children }: ToolLayoutProps) {
+export function ToolLayout({ title, description, children }: ToolLayoutProps) {
   useToolSeo(title, description);
   return (
-    <div className="w-full min-h-screen btools-page-bg text-[#0A0A0A] font-sans flex flex-col">
-      <TopNav />
-      <main className="flex-1">
+    <div className="w-full text-[#0A0A0A] font-sans flex flex-col">
+      <div className="flex-1">
         <section className="bg-transparent text-[#0A0A0A]">
-          <div className="max-w-5xl mx-auto px-5 py-9 md:py-12">
-            <div className="text-[14px] font-medium text-[#5B6B7D] mb-6">
-              <a href="/" className="text-[#146BFF] underline decoration-[#146BFF]/30 decoration-2 underline-offset-4">Tools</a>
-              <span className="text-[#8A98A8] mx-2">/</span>
-              <span>{category}</span>
-              <span className="text-[#8A98A8] mx-2">/</span>
-              <span>{title}</span>
-            </div>
-
+          <div className="max-w-5xl mx-auto px-1 py-6 sm:px-5 md:py-8">
             <h1 className="m-0 text-[34px] md:text-[44px] font-bold tracking-[-0.035em] leading-[1.04]">
               {title}
             </h1>
@@ -50,11 +39,10 @@ export function ToolLayout({ title, description, category = 'Developer', childre
           </div>
         </section>
 
-        <div className="max-w-5xl mx-auto px-5 py-9 md:py-12">
+        <div className="max-w-5xl mx-auto px-1 pb-8 sm:px-5">
           {children}
         </div>
-      </main>
-      <Footer />
+      </div>
     </div>
   );
 }

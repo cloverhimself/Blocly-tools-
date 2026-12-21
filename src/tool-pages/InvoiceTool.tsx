@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { TopNav } from "../components/TopNav";
-import { Footer } from "../components/Footer";
 import { FileText, Printer, Plus, Trash2, ImagePlus, X } from "lucide-react";
 
 interface LineItem {
@@ -45,10 +43,8 @@ export function InvoiceTool() {
   const total = subtotal + tax;
 
   return (
-    <div className="w-full min-h-screen btools-page-bg text-[#0A0A0A] font-sans flex flex-col print:bg-white">
-      <div className="print:hidden">
-        <TopNav />
-      </div>
+    <div className="w-full btools-page-bg text-[#0A0A0A] font-sans flex flex-col print:bg-white">
+
 
       <section className="bg-transparent text-[#0A0A0A] print:hidden">
         <div className="max-w-6xl mx-auto px-5 py-9 md:py-12 flex flex-col lg:flex-row lg:items-end gap-7 justify-between">
@@ -97,7 +93,7 @@ export function InvoiceTool() {
         </div>
       </section>
 
-      <main className="flex-1 max-w-6xl mx-auto w-full px-5 py-8 md:py-12 print:p-0 print:max-w-none">
+      <div className="flex-1 max-w-6xl mx-auto w-full px-5 py-8 md:py-12 print:p-0 print:max-w-none">
         <div className="bg-white border border-[#DCE3ED] rounded-[24px] overflow-hidden print:border-none print:rounded-none">
           <div className="p-6 sm:p-9 md:p-12 flex flex-col gap-10">
             <div className="flex flex-col md:flex-row justify-between gap-8">
@@ -282,11 +278,8 @@ export function InvoiceTool() {
             </div>
           </div>
         </div>
-      </main>
-
-      <div className="print:hidden">
-        <Footer />
       </div>
+
     </div>
   );
 }

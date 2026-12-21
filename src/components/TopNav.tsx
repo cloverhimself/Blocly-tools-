@@ -1,29 +1,56 @@
 import { Info, X, Monitor, Smartphone, Apple, Globe } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useI18n, LANGS } from "../lib/i18n";
+
+interface InstallPromptEvent extends Event {
+  prompt(): Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
 
 export function TopNav() {
   const { t, lang, setLang } = useI18n();
-  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
-  const [showInstallGuide, setShowInstallGuide] = useState(false);
+  const promptRef = useRef<InstallPromptEvent | null>(null);
+  const installGuide = useRef<HTMLDialogElement>(null);
+  const [installed, setInstalled] = useState(false);
 
   useEffect(() => {
-    const handleBeforeInstallPrompt = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e);
+    const displayMode = window.matchMedia("(display-mode: standalone)");
+    const updateDisplayMode = () =>
+      setInstalled(displayMode.matches || (navigator as Navigator & { standalone?: boolean }).standalone === true);
+    const handleBeforeInstallPrompt = (event: Event) => {
+      event.preventDefault();
+      promptRef.current = event as InstallPromptEvent;
+    };
+    const handleAppInstalled = () => {
+      promptRef.current = null;
+      setInstalled(true);
     };
 
+    updateDisplayMode();
+    displayMode.addEventListener("change", updateDisplayMode);
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-    return () => window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+    window.addEventListener("appinstalled", handleAppInstalled);
+    return () => {
+      displayMode.removeEventListener("change", updateDisplayMode);
+      window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+      window.removeEventListener("appinstalled", handleAppInstalled);
+    };
   }, []);
 
   const handleInstallClick = async () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === "accepted") setDeferredPrompt(null);
-    } else {
-      setShowInstallGuide(true);
+    const promptEvent = promptRef.current;
+    if (!promptEvent) {
+      installGuide.current?.showModal();
+      return;
+    }
+    // Chromium install prompts are single-use, even after dismissal.
+    promptRef.current = null;
+    try {
+      await promptEvent.prompt();
+      const { outcome } = await promptEvent.userChoice;
+      if (outcome === "accepted") setInstalled(true);
+    } catch {
+      installGuide.current?.showModal();
     }
   };
 
@@ -65,7 +92,7 @@ export function TopNav() {
             </label>
 
             <button
-              onClick={() => setShowInstallGuide(true)}
+              onClick={() => installGuide.current?.showModal()}
               className="w-8 h-8 min-h-0 flex items-center justify-center text-[#6B7280] hover:text-[#0A0A0A] transition-colors"
               aria-label={t("navGuide")}
               title={t("navGuide")}
@@ -73,23 +100,29 @@ export function TopNav() {
               <Info className="w-[15px] h-[15px]" />
             </button>
 
-            <button
+            {!installed && <button
+              type="button"
               onClick={handleInstallClick}
               className="min-h-[34px] px-3.5 rounded-md bg-[#146BFF] text-white text-[12px] uppercase tracking-[0.06em] font-semibold hover:bg-[#0A0A0A] transition-colors"
             >
-              Install
-            </button>
+              Install app
+            </button>}
           </nav>
         </div>
       </header>
 
-      {showInstallGuide && (
-        <div className="fixed inset-0 bg-[#111111]/35 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white border border-[#E5E7EB] max-w-xl w-full rounded-2xl shadow-[0_24px_80px_rgba(15,23,42,0.16)] flex flex-col max-h-[90vh]">
+      <dialog
+        ref={installGuide}
+        aria-labelledby="btools-install-title"
+        className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-xl max-h-[90vh] bg-white border border-[#E5E7EB] rounded-2xl shadow-xl backdrop:bg-black/35 backdrop:backdrop-blur-sm"
+      >
+          <div className="flex flex-col">
             <div className="flex items-center justify-between p-4 border-b border-[#E5E7EB]">
-              <h2 className="font-bold text-lg text-[#111111]">Install Guide</h2>
+              <h2 id="btools-install-title" className="font-bold text-lg text-[#111111]">Install BTools</h2>
               <button
-                onClick={() => setShowInstallGuide(false)}
+                type="button"
+                aria-label="Close install guide"
+                onClick={() => installGuide.current?.close()}
                 className="w-9 h-9 min-h-0 hover:bg-[#EEF5FF] rounded-full transition-colors text-[#111111]"
               >
                 <X className="w-5 h-5 mx-auto" />
@@ -98,7 +131,7 @@ export function TopNav() {
 
             <div className="p-6 overflow-y-auto space-y-6">
               <p className="text-[14px] text-[#111111]/80 leading-relaxed font-medium">
-                BTools is a Progressive Web App. You can install it for a more app-like experience and quick access from your device.
+                Add BTools to your home screen or desktop to open it like an app. Use an internet connection to load tools.
               </p>
 
               <div className="space-y-3 bg-[#F8FAFC] p-4 border border-[#E5E7EB] rounded-xl">
@@ -106,7 +139,7 @@ export function TopNav() {
                   <Monitor className="w-[18px] h-[18px]" /> Desktop
                 </h3>
                 <p className="m-0 text-[14px] leading-relaxed text-[#111111]/70">
-                  Use the Install button above or the install icon in Chrome or Edge's address bar.
+                  In Chrome or Edge, look for the install icon in the address bar or open the browser menu. On supported Macs, use File → Add to Dock in Safari.
                 </p>
               </div>
 
@@ -129,8 +162,7 @@ export function TopNav() {
               </div>
             </div>
           </div>
-        </div>
-      )}
+      </dialog>
     </>
   );
 }

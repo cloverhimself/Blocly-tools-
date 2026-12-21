@@ -1,6 +1,4 @@
 import { useState, useRef, useEffect } from "react";
-import { TopNav } from "../components/TopNav";
-import { Footer } from "../components/Footer";
 import { Copy, Check, Download, Upload } from "lucide-react";
 
 export function SvgTool() {
@@ -93,17 +91,10 @@ export function SvgTool() {
 
   return (
     <div className="w-full min-h-[100vh] bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
-      <TopNav />
 
-      <main className="flex-1">
+
+      <div className="flex-1">
         <div className="max-w-5xl mx-auto px-5 py-10 md:py-14">
-          <div className="font-mono text-[12px] text-[#111111]/60 mb-6">
-            <a href="/" className="text-[#111111] underline decoration-[#FFD400] decoration-2 underline-offset-2">Tools</a>
-            <span className="text-[#111111]/40 mx-2">/</span>
-            <span className="text-[#111111]">Images</span>
-            <span className="text-[#111111]/40 mx-2">/</span>
-            <span className="text-[#111111]">SVG Converter</span>
-          </div>
 
           <h1 className="m-0 text-[32px] md:text-[38px] font-extrabold tracking-[-0.03em] leading-[1.05]">
             SVG Converter & Viewer
@@ -195,9 +186,8 @@ export function SvgTool() {
           </div>
 
         </div>
-      </main>
+      </div>
 
-      <Footer />
     </div>
   );
 }

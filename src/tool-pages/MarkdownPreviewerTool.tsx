@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { TopNav } from "../components/TopNav";
-import { Footer } from "../components/Footer";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -36,13 +34,13 @@ export function MarkdownPreviewerTool() {
 
   return (
     <div className="w-full h-screen bg-[#FAFAFA] text-[#111111] font-sans flex flex-col overflow-hidden">
-      <TopNav />
+
       <div className="flex-none px-5 py-6">
          <h1 className="m-0 font-extrabold text-2xl tracking-tight">Markdown Previewer</h1>
          <p className="mt-1 text-[14px] text-[#111111]/60">Split pane markdown editor with live, fully-styled HTML preview.</p>
       </div>
 
-      <main className="flex-1 w-full mx-auto px-5 pb-5 overflow-hidden flex flex-col md:flex-row gap-4 mb-4">
+      <div className="flex-1 w-full mx-auto px-5 pb-5 overflow-hidden flex flex-col md:flex-row gap-4 mb-4">
          <div className="flex-1 border border-[#111111] bg-white rounded-sm flex flex-col overflow-hidden">
             <div className="h-10 bg-[#FAFAFA] border-b border-[#111111] px-4 flex items-center font-bold text-[13px] uppercase">
                Editor
@@ -64,7 +62,7 @@ export function MarkdownPreviewerTool() {
                </ReactMarkdown>
             </div>
          </div>
-      </main>
+      </div>
     </div>
   );
 }

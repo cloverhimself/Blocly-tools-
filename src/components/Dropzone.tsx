@@ -1,5 +1,7 @@
-import React, { useCallback, useRef } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import { UploadCloud, File as FileIcon } from "lucide-react";
+
+import { matchesFileType } from "../lib/fileAccept";
 
 export type DropzoneState = 'empty' | 'file' | 'done' | 'error';
 
@@ -9,7 +11,7 @@ export function Dropzone({
   fileMeta,
   onFileSelect,
   onReset,
-  label = "Drop a file here, or",
+  label = "Drag and drop a file here",
   acceptedTypesLabel = "All files supported",
   icon: Icon = FileIcon,
   accept = "*/*",
@@ -27,16 +29,26 @@ export function Dropzone({
   messages?: { file?: string, done?: string, error?: string };
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const [dragging, setDragging] = useState(false);
+  const [rejected, setRejected] = useState(false);
+  const select = useCallback((file: File) => {
+    const allowed = matchesFileType(file, accept);
+    setRejected(!allowed);
+    if (allowed) onFileSelect(file);
+  }, [accept, onFileSelect]);
 
   const handleDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
+    setDragging(false);
     if (state !== 'empty') return;
     const file = e.dataTransfer.files[0];
-    if (file) onFileSelect(file);
-  }, [onFileSelect, state]);
+    if (file) select(file);
+  }, [select, state]);
 
   const handleDragOver = useCallback((e: React.DragEvent) => {
     e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+    setDragging(true);
   }, []);
 
   const handleClick = useCallback(() => {
@@ -45,7 +57,7 @@ export function Dropzone({
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) onFileSelect(file);
+    if (file) select(file);
     e.target.value = '';
   };
 
@@ -70,18 +82,19 @@ export function Dropzone({
       />
       {isEmpty ? (
         <button 
+          type="button"
           onClick={handleClick}
           onDrop={handleDrop}
           onDragOver={handleDragOver}
-          className="w-full h-full flex-1 min-h-[230px] flex flex-col items-center justify-center gap-3.5 bg-white border border-dashed border-[#C7D2E0] rounded-2xl cursor-pointer p-8 font-sans box-border transition-colors hover:bg-[#F8FAFC] hover:border-[#146BFF]/50"
+          onDragLeave={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false);
+          }}
+          className={`w-full h-full flex-1 min-h-[210px] flex flex-col items-center justify-center gap-3 rounded-2xl border-[3px] border-dotted px-4 py-6 sm:px-7 text-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#154C9D] ${dragging ? 'bg-[#DAE9FF] border-[#164D9E]' : 'bg-[#EFF6FF] border-[#3473C5] hover:bg-[#E3EFFF] hover:border-[#154C9D]'}`}
         >
-          <UploadCloud className="w-[44px] h-[44px] text-[#146BFF]" strokeWidth={1.5} />
-          <div className="text-[18px] font-semibold text-[#0A0A0A] text-center">
-            {label} <span className="text-[#146BFF]">browse files</span>
-          </div>
-          <div className="text-[14px] text-[#111111]/55 text-center mt-1">
-            {acceptedTypesLabel}
-          </div>
+          <UploadCloud aria-hidden="true" className="pointer-events-none size-10 text-[#154C9D]" strokeWidth={1.8} />
+          <span className="pointer-events-none inline-flex min-h-11 items-center rounded-lg bg-[#1555B3] px-5 text-base font-semibold text-white">Choose file</span>
+          <span className="pointer-events-none text-base font-medium text-[#24364B]">{dragging ? 'Drop to select this file' : label.replace(/, or$/, '')}</span>
+          <span className="pointer-events-none text-sm text-[#445A74]">{acceptedTypesLabel}</span>
         </button>
       ) : (
         <div className="w-full h-full flex-1 min-h-[230px] box-border border border-[#E5E7EB] rounded-2xl p-6 flex flex-col justify-center gap-5 bg-[#FAFAFA] min-w-0">
@@ -99,8 +112,9 @@ export function Dropzone({
             </div>
             {m.rm && onReset && (
               <button 
+                type="button"
                 onClick={onReset}
-                className="flex-none border border-[#DDE2EA] bg-white rounded-lg px-3.5 py-2 text-[14px] font-medium cursor-pointer text-[#111111] hover:bg-[#146BFF] transition-colors"
+                className="flex-none border border-[#DDE2EA] bg-white rounded-lg px-3.5 py-2 text-[14px] font-medium cursor-pointer text-[#111111] hover:bg-[#E8F2FF] transition-colors"
               >
                 Replace
               </button>
@@ -111,10 +125,13 @@ export function Dropzone({
               className="w-[10px] h-[10px] flex-none rounded-full border border-[#111111]"
               style={{ backgroundColor: m.dot }}
             ></span>
-            <span className="text-[14px] text-[#111111]">{m.text}</span>
+            <span role="status" className="text-[14px] text-[#111111]">{m.text}</span>
           </div>
         </div>
       )}
+      {isEmpty && rejected && <p role="alert" className="mt-2 text-sm font-medium text-[#9B1C1C]">
+        That file type is not supported here. {acceptedTypesLabel}.
+      </p>}
     </div>
   );
 }

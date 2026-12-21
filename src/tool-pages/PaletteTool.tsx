@@ -1,6 +1,4 @@
 import { useState, useEffect } from "react";
-import { TopNav } from "../components/TopNav";
-import { Footer } from "../components/Footer";
 import { Paintbrush, RefreshCw, Copy, Check } from "lucide-react";
 
 export function PaletteTool() {
@@ -41,9 +39,9 @@ export function PaletteTool() {
   };
 
   return (
-    <div className="w-full min-h-screen bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
-      <TopNav />
-      <main className="flex-1 max-w-5xl mx-auto w-full px-5 py-10 flex flex-col">
+    <div className="w-full bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
+
+      <div className="flex-1 max-w-5xl mx-auto w-full px-5 py-10 flex flex-col">
         <div className="mb-8 w-full flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
           <div>
             <div className="flex items-center gap-3 mb-2">
@@ -83,8 +81,8 @@ export function PaletteTool() {
             </div>
           ))}
         </div>
-      </main>
-      <Footer />
+      </div>
+
     </div>
   );
 }

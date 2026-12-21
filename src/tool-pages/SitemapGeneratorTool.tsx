@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { TopNav } from "../components/TopNav";
-import { Footer } from "../components/Footer";
 import { Copy, Download, ListPlus, Trash2 } from "lucide-react";
 
 type SitemapEntry = {
@@ -57,9 +55,9 @@ export function SitemapGeneratorTool() {
   };
 
   return (
-    <div className="w-full min-h-screen bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
-      <TopNav />
-      <main className="flex-1 max-w-7xl w-full mx-auto px-5 py-10 md:py-14 flex flex-col md:flex-row gap-8">
+    <div className="w-full bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
+
+      <div className="flex-1 max-w-7xl w-full mx-auto px-5 py-10 md:py-14 flex flex-col md:flex-row gap-8">
         <div className="flex-1">
           <h1 className="m-0 font-extrabold text-3xl md:text-4xl tracking-[-0.03em]">Sitemap Generator</h1>
           <p className="mt-3 mb-8 text-[16px] text-[#111111]/60 leading-relaxed">
@@ -164,8 +162,8 @@ export function SitemapGeneratorTool() {
               spellCheck={false}
            />
         </div>
-      </main>
-      <Footer />
+      </div>
+
     </div>
   );
 }

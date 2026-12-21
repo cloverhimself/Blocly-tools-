@@ -1,6 +1,4 @@
 import React, { useState } from "react";
-import { TopNav } from "../components/TopNav";
-import { Footer } from "../components/Footer";
 import { Copy, Check } from "lucide-react";
 
 export function HexRgbTool() {
@@ -55,18 +53,11 @@ export function HexRgbTool() {
   };
 
   return (
-    <div className="w-full min-h-screen bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
-      <TopNav />
+    <div className="w-full bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
 
-      <main className="flex-1">
+
+      <div className="flex-1">
         <div className="max-w-5xl mx-auto px-5 py-10 md:py-14">
-          <div className="font-mono text-[12px] text-[#111111]/60 mb-6">
-            <a href="/" className="text-[#111111] underline decoration-[#FFD400] decoration-2 underline-offset-2">Tools</a>
-            <span className="text-[#111111]/40 mx-2">/</span>
-            <span className="text-[#111111]">Color Tools</span>
-            <span className="text-[#111111]/40 mx-2">/</span>
-            <span className="text-[#111111]">HEX to RGB Converter</span>
-          </div>
 
           <h1 className="m-0 text-[32px] md:text-[38px] font-extrabold tracking-[-0.03em] leading-[1.05]">
             HEX to RGB Converter
@@ -137,9 +128,8 @@ export function HexRgbTool() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
 
-      <Footer />
     </div>
   );
 }

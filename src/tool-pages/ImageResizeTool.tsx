@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { TopNav } from "../components/TopNav";
-import { Footer } from "../components/Footer";
 import { Dropzone, DropzoneState } from "../components/Dropzone";
 import { DownloadButton } from "../components/DownloadButton";
 import { FileImage } from "lucide-react";
@@ -99,18 +97,11 @@ export function ImageResizeTool() {
   const fileExt = file?.name.substring(file.name.lastIndexOf('.') + 1).toUpperCase() || '';
 
   return (
-    <div className="w-full min-h-screen bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
-      <TopNav />
+    <div className="w-full bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
 
-      <main className="flex-1">
+
+      <div className="flex-1">
         <div className="max-w-5xl mx-auto px-5 py-10 md:py-14">
-          <div className="font-mono text-[12px] text-[#111111]/60 mb-6">
-            <a href="/" className="text-[#111111] underline decoration-[#FFD400] decoration-2 underline-offset-2">Tools</a>
-            <span className="text-[#111111]/40 mx-2">/</span>
-            <span className="text-[#111111]">Images</span>
-            <span className="text-[#111111]/40 mx-2">/</span>
-            <span className="text-[#111111]">Resize Image</span>
-          </div>
 
           <h1 className="m-0 text-[32px] md:text-[38px] font-extrabold tracking-[-0.03em] leading-[1.05]">
             Resize Image
@@ -121,27 +112,15 @@ export function ImageResizeTool() {
 
           <div className="flex flex-col gap-6 w-full mt-6">
             <div className="relative">
-                <input 
-                    type="file" 
-                    id="img-upload-resize"
-                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" 
-                    onChange={(e) => {
-                       const f = e.target.files?.[0];
-                       if (f) handleFile(f);
-                       e.target.value = '';
-                    }} 
-                    accept="image/*"
-                />
                <Dropzone 
                  state={dzState} 
                  fileName={file?.name} 
                  fileMeta={file ? `${formatBytes(file.size)} - ${fileExt}` : undefined} 
                  onFileSelect={handleFile}
+                 accept="image/*"
+                 acceptedTypesLabel="Image files such as JPG or PNG"
                  onReset={handleReset}
                />
-               {(mode !== 'empty') && (
-                 <div className="absolute inset-0 z-20 pointer-events-none"></div>
-               )}
             </div>
 
             <div className="flex flex-wrap gap-5 items-stretch">
@@ -226,9 +205,8 @@ export function ImageResizeTool() {
             
           </div>
         </div>
-      </main>
+      </div>
 
-      <Footer />
     </div>
   );
 }

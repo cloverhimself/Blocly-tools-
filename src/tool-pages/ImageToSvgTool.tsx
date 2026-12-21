@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { TopNav } from "../components/TopNav";
-import { Footer } from "../components/Footer";
 import { Dropzone, DropzoneState } from "../components/Dropzone";
 import { DownloadButton } from "../components/DownloadButton";
 import { Image as ImageIcon } from "lucide-react";
@@ -124,18 +122,11 @@ export function ImageToSvgTool() {
   const svgPreviewUrl = svgString ? `data:image/svg+xml;utf8,${encodeURIComponent(svgString)}` : null;
 
   return (
-    <div className="w-full min-h-screen bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
-      <TopNav />
+    <div className="w-full bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
 
-      <main className="flex-1">
+
+      <div className="flex-1">
         <div className="max-w-5xl mx-auto px-5 py-10 md:py-14">
-          <div className="font-mono text-[12px] text-[#111111]/60 mb-6">
-            <a href="/" className="text-[#111111] underline decoration-[#FFD400] decoration-2 underline-offset-2">Tools</a>
-            <span className="text-[#111111]/40 mx-2">/</span>
-            <span className="text-[#111111]">Images</span>
-            <span className="text-[#111111]/40 mx-2">/</span>
-            <span className="text-[#111111]">Image to SVG</span>
-          </div>
 
           <h1 className="m-0 text-[32px] md:text-[38px] font-extrabold tracking-[-0.03em] leading-[1.05]">
             Image to SVG
@@ -245,9 +236,8 @@ export function ImageToSvgTool() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
 
-      <Footer />
     </div>
   );
 }

@@ -1,6 +1,4 @@
 import { useState, useEffect } from "react";
-import { TopNav } from "../components/TopNav";
-import { Footer } from "../components/Footer";
 import { Pipette, Copy, Check } from "lucide-react";
 
 export function RgbHslTool() {
@@ -105,9 +103,9 @@ export function RgbHslTool() {
   };
 
   return (
-    <div className="w-full min-h-screen bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
-      <TopNav />
-      <main className="flex-1 max-w-4xl mx-auto w-full px-5 py-10 flex flex-col items-center justify-center">
+    <div className="w-full bg-[#FAFAFA] text-[#111111] font-sans flex flex-col">
+
+      <div className="flex-1 max-w-4xl mx-auto w-full px-5 py-10 flex flex-col items-center justify-center">
         <div className="mb-8 w-full text-left">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 bg-[#FFD400] flex items-center justify-center shadow-[4px_4px_0px_#111111] border-2 border-[#111111]">
@@ -176,8 +174,8 @@ export function RgbHslTool() {
 
         {/* Color Preview */}
         <div className="mt-8 w-full border-2 border-[#111111] h-32 shadow-[4px_4px_0px_#111111]" style={{ backgroundColor: rgbString }} />
-      </main>
-      <Footer />
+      </div>
+
     </div>
   );
 }
