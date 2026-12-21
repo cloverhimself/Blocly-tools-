@@ -9,12 +9,22 @@ export class OfflineWebpackPlugin {
             typeof request === "string" && new RegExp("/" + name + "(?:\\.[a-z]+)?$").test(request);
           const files = new Set();
           const visited = new Set();
+          const include = (file) => {
+            if (/^static\/.+\.(?:m?js|css|wasm|woff2?)$/.test(file)) files.add(encodeURI("/_next/" + file));
+          };
+          // Vercel's Next adapter can relocate the prerendered HTML before the
+          // build command returns. Read the actual initial entrypoints instead.
+          for (const name of ["app/layout", "app/offline/page", "app/tools/[slug]/page"]) {
+            const entry = compilation.entrypoints.get(name);
+            if (!entry) throw new Error("BTools offline: no client entrypoint for " + name);
+            for (const file of entry.getFiles()) include(file);
+          }
           const fromGroup = (group) => {
             if (visited.has(group)) return;
             visited.add(group);
             for (const chunk of group.chunks) {
               for (const file of [...chunk.files, ...chunk.auxiliaryFiles]) {
-                if (/^static\/.+\.(?:m?js|css|wasm|woff2?)$/.test(file)) files.add("/_next/" + file);
+                include(file);
               }
             }
             for (const child of group.getChildren()) fromGroup(child);

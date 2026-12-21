@@ -35,6 +35,7 @@ export function ToolWorkspace({ slug, children }: { slug: string; children: Reac
   const [disabled, setDisabled] = useState<Set<string>>(new Set());
 
   useEffect(() => {
+    if (!navigator.onLine) return;
     let active = true;
     import('../lib/analytics').then(({ fetchDisabledTools }) => fetchDisabledTools())
       .then((value) => { if (active) setDisabled(value); }).catch(() => {});
