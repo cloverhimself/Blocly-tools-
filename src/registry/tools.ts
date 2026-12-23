@@ -48,7 +48,7 @@ export const toolRegistry: Record<string, ToolDefinition> = {
     id: "mediaDownloader",
     name: "Media Downloader",
     category: "Downloaders",
-    description: "Public media links from Instagram, TikTok, X, Facebook and other supported sites",
+    description: "Public media links from Instagram, TikTok, X, and Facebook",
     route: "/tools/media-downloader",
     status: "beta",
     keywords: ["download", "media", "video", "media"],

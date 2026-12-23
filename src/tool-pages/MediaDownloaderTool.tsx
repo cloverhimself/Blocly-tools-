@@ -8,7 +8,7 @@ const platforms = {
   TikTok: ["tiktok.com"],
   X: ["x.com","twitter.com"],
   Facebook: ["facebook.com","fb.watch"],
-  Media: ["instagram.com","tiktok.com","x.com","twitter.com","facebook.com","fb.watch","linkedin.com","lnkd.in","snapchat.com","pinterest.com","vimeo.com","twitch.tv","discord.com","bilibili.com","rumble.com","kick.com"]
+  Media: ["instagram.com","tiktok.com","x.com","twitter.com","facebook.com","fb.watch"]
 } as const;
 export type MediaPlatform=keyof typeof platforms;
 type Format={ format_id:string; label:string; ext:string; };
@@ -18,7 +18,7 @@ const validFormat=(id:unknown):id is string=>typeof id==="string" && /^[a-zA-Z0-
 function validatedLink(input:string, platform:MediaPlatform) {
   let url:URL;
   try {url=new URL(input.trim());} catch {throw new Error("Paste a complete public HTTPS link.");}
-  if(url.protocol!=="https:" || url.username || url.password || url.port || !platforms[platform].some(host=>url.hostname===host || url.hostname.endsWith("."+host))) throw new Error("Choose a public link from "+(platform==="Media"?"one of the supported platforms":platform)+".");
+  if(url.protocol!=="https:" || url.username || url.password || url.port || !platforms[platform].some(host=>url.hostname===host || url.hostname.endsWith("."+host))) throw new Error("Choose a public link from "+(platform==="Media"?"Instagram, TikTok, X, or Facebook":platform)+".");
   return url.href;
 }
 async function request(path:string,method:"GET"|"POST",signal:AbortSignal,body?:object){
@@ -120,7 +120,7 @@ export function MediaDownloaderTool({platform}:{platform:MediaPlatform}){
     <section className="max-w-3xl mx-auto space-y-5">
       <div role="status" className="rounded-xl border border-[#C8DBF4] bg-[#EFF6FF] p-4 text-sm text-[#24364B]">
         <p className="font-semibold">{ready?"Downloader available":availability==="checking"?"Checking downloader availability…":"Not available yet"}</p>
-        <p className="mt-1">{ready?(platform==="Media"?"Paste a public media link from Instagram, TikTok, X, Facebook, or another supported site to view available formats.":"Paste a supported public link to view available file formats."):"The backend is hosted, but downloading is temporarily disabled while its security and network isolation are being verified."}</p>
+        <p className="mt-1">{ready?(platform==="Media"?"Paste a public media link from Instagram, TikTok, X, or Facebook to view available formats.":"Paste a supported public link to view available file formats."):"The backend is hosted, but downloading is temporarily disabled while its security and network isolation are being verified."}</p>
         <button type="button" onClick={check} disabled={availability==="checking"||busy} className="mt-3 inline-flex items-center gap-2 text-[#1555B3] font-semibold disabled:opacity-50"><RefreshCw size={15}/> Check availability</button>
       </div>
       <div className="rounded-2xl border border-[#D6E2F1] bg-white p-5 grid gap-4">
