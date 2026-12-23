@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { browserHttp } from "../lib/browserHttp";
 import { Server, Send, AlertTriangle } from "lucide-react";
 
 export function HttpHeaderTool() {
@@ -22,40 +23,12 @@ export function HttpHeaderTool() {
     setStatus(null);
 
     try {
-      const proxyOpts = {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: target, method: "HEAD" })
-      };
-      
-      const proxyRes = await fetch("/api/v1/proxy", proxyOpts);
-      const data: any = await proxyRes.json();
-      
-      if (!proxyRes.ok || data.error) {
-        throw new Error(data.error || proxyRes.statusText);
-      }
-      
-      setStatus(data.status);
-      setHeaders(data.headers || {});
+      let result=await browserHttp(target,"HEAD");
+      if (result.status===405 || result.status===501) result=await browserHttp(target,"GET");
+      setStatus(result.status);
+      setHeaders(result.headers);
     } catch (err: any) {
-      try {
-        const proxyOpts = {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ url: target, method: "GET" })
-        };
-        const proxyRes = await fetch("/api/v1/proxy", proxyOpts);
-        const data: any = await proxyRes.json();
-        
-        if (!proxyRes.ok || data.error) {
-          throw new Error(data.error || proxyRes.statusText);
-        }
-        
-        setStatus(data.status);
-        setHeaders(data.headers || {});
-      } catch (err2: any) {
-         setError(err2.message || "Failed to fetch. This may be due to CORS restrictions or an invalid URL.");
-      }
+      setError(err?.message || "Failed to retrieve the headers.");
     } finally {
       setLoading(false);
     }
@@ -72,7 +45,7 @@ export function HttpHeaderTool() {
             </div>
             <h1 className="m-0 font-extrabold text-2xl tracking-[-0.01em]">HTTP Header Viewer</h1>
           </div>
-          <p className="text-[#111111]/60 text-sm">View HTTP response headers for any URL</p>
+          <p className="text-[#111111]/60 text-sm">View response headers exposed by a CORS-enabled website or API. Browser security rules limit which headers are readable.</p>
         </div>
 
         <div className="bg-white border-2 border-[#111111] p-6 shadow-[4px_4px_0px_#111111] mb-8 relative">

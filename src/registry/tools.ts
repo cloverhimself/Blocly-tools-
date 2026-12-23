@@ -20,6 +20,7 @@ export const CATEGORY_ORDER: string[] = [
   "Everyday Tools",
   "Images",
   "Video & Audio",
+  "Downloaders",
   "Developer",
   "DevOps & SEO",
   "Database Tools",
@@ -42,6 +43,68 @@ export const CATEGORY_ORDER: string[] = [
 // is derived from `name`, not from the `id` key below, and existing Supabase
 // rows are keyed off the current name.
 export const toolRegistry: Record<string, ToolDefinition> = {
+  // --- Downloaders ---
+  mediaDownloader: {
+    id: "mediaDownloader",
+    name: "Media Downloader",
+    category: "Downloaders",
+    description: "Public media links · check availability before downloading",
+    route: "/tools/media-downloader",
+    status: "beta",
+    keywords: ["download", "media", "video", "media"],
+    iconName: "Link2",
+  },
+  youtubeDownloader: {
+    id: "youtubeDownloader",
+    name: "YouTube Downloader",
+    category: "Downloaders",
+    description: "Public youtube links · check availability before downloading",
+    route: "/tools/youtube-downloader",
+    status: "beta",
+    keywords: ["download", "media", "video", "youtube"],
+    iconName: "Youtube",
+  },
+  instagramDownloader: {
+    id: "instagramDownloader",
+    name: "Instagram Downloader",
+    category: "Downloaders",
+    description: "Public instagram links · check availability before downloading",
+    route: "/tools/instagram-downloader",
+    status: "beta",
+    keywords: ["download", "media", "video", "instagram"],
+    iconName: "Instagram",
+  },
+  tiktokDownloader: {
+    id: "tiktokDownloader",
+    name: "TikTok Downloader",
+    category: "Downloaders",
+    description: "Public tiktok links · check availability before downloading",
+    route: "/tools/tiktok-downloader",
+    status: "beta",
+    keywords: ["download", "media", "video", "tiktok"],
+    iconName: "Music2",
+  },
+  twitterDownloader: {
+    id: "twitterDownloader",
+    name: "X Downloader",
+    category: "Downloaders",
+    description: "Public x links · check availability before downloading",
+    route: "/tools/twitter-downloader",
+    status: "beta",
+    keywords: ["download", "media", "video", "twitter"],
+    iconName: "Link2",
+  },
+  facebookDownloader: {
+    id: "facebookDownloader",
+    name: "Facebook Downloader",
+    category: "Downloaders",
+    description: "Public facebook links · check availability before downloading",
+    route: "/tools/facebook-downloader",
+    status: "beta",
+    keywords: ["download", "media", "video", "facebook"],
+    iconName: "Facebook",
+  },
+
   // --- Everyday Tools ---
   wordCounter: {
     id: "wordCounter",

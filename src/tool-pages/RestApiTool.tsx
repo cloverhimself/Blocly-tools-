@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { browserHttp } from "../lib/browserHttp";
 import { Network, Send, Plus, Trash2, Code } from "lucide-react";
 
 export function RestApiTool() {
@@ -34,23 +35,7 @@ export function RestApiTool() {
     try {
       const bodyContent = (method !== "GET" && method !== "HEAD" && body) ? body : undefined;
 
-      const proxyOpts = {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          url: target,
-          method,
-          headers: reqHeaders,
-          body: bodyContent
-        })
-      };
-      
-      const proxyRes = await fetch("/api/v1/proxy", proxyOpts);
-      const proxyData: any = await proxyRes.json();
-      
-      if (!proxyRes.ok || proxyData.error) {
-        throw new Error(proxyData.error || proxyRes.statusText);
-      }
+      const proxyData = await browserHttp(target,method,reqHeaders,bodyContent);
 
       setResponseStatus(proxyData.status);
       setResponseHeaders(proxyData.headers || {});
@@ -92,7 +77,7 @@ export function RestApiTool() {
             </div>
             <h1 className="m-0 font-extrabold text-2xl tracking-[-0.01em]">REST API Tester</h1>
           </div>
-          <p className="text-[#111111]/60 text-sm">Lightweight browser-based HTTP client</p>
+          <p className="text-[#111111]/60 text-sm">Browser-based HTTP client for CORS-enabled APIs. Your requests are sent directly from this tab.</p>
         </div>
 
         <div className="flex flex-col gap-6">

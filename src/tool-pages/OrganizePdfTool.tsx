@@ -29,7 +29,7 @@ export function OrganizePdfTool() {
       const buf = await file.arrayBuffer();
       setBuffer(buf);
       const pdfjs = await getPdfjs();
-      const doc = await pdfjs.getDocument({ data: buf.slice(0) }).promise;
+      const doc = await pdfjs.getDocument({ data: buf.slice(0), isEvalSupported:false, useWasm:false, enableXfa:false }).promise;
       const thumbs: Pg[] = [];
       for (let i = 1; i <= doc.numPages; i++) {
         const canvas = await renderPageToCanvas(doc, i, 0.4);

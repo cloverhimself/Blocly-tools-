@@ -1,9 +1,8 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Dropzone, DropzoneState } from "../components/Dropzone";
 import { ConversionProgress } from "../components/ConversionProgress";
 import { DownloadButton } from "../components/DownloadButton";
-import { FFmpeg } from "@ffmpeg/ffmpeg";
-import { fetchFile, toBlobURL } from "@ffmpeg/util";
+import { convertMediaAudio, maxMediaBytes } from "../lib/mediaConverter";
 import { AlertCircle, ChevronDown, ChevronUp } from "lucide-react";
 
 type Format = 'MP3' | 'WAV' | 'AAC' | 'OGG';
@@ -29,7 +28,7 @@ export function AudioConvertTool() {
   const [progress, setProgress] = useState<number>();
   const [privacyOpen, setPrivacyOpen] = useState(false);
   
-  const ffmpegRef = useRef(new FFmpeg());
+  const [conversionError,setConversionError]=useState("");
   
   useEffect(() => {
     if (!outUrl) return;
@@ -37,8 +36,8 @@ export function AudioConvertTool() {
   }, [outUrl]);
 
   const handleFile = (selectedFile: File) => {
-    if (selectedFile.size > 2 * 1024 * 1024 * 1024) {
-      alert("File is too large (max 2GB supported by browser memory).");
+    if (selectedFile.size > maxMediaBytes) {
+      alert("Choose a file smaller than 256 MB to avoid browser memory issues.");
       return;
     }
     setFile(selectedFile);
@@ -58,66 +57,18 @@ export function AudioConvertTool() {
     setMode('loading');
     setProgress(undefined);
     
-    const ffmpeg = ffmpegRef.current;
-    const onProgress = ({ progress }: { progress: number }) => {
-      if (Number.isFinite(progress) && progress >= 0) {
-        setProgress((previous) => Math.max(previous ?? 0, Math.min(100, progress * 100)));
-      }
-    };
-    let inputName: string | undefined;
-    let outputName: string | undefined;
+    setConversionError("");
     try {
-      
-      if (!ffmpeg.loaded) {
-        const baseURL = "https://unpkg.com/@ffmpeg/core@0.12.6/dist/esm";
-        await ffmpeg.load({
-          coreURL: await toBlobURL(`${baseURL}/ffmpeg-core.js`, "text/javascript"),
-          wasmURL: await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, "application/wasm"),
-        });
-      }
-      
-      setMode('processing');
-      
-      ffmpeg.on("progress", onProgress);
-
-      inputName = 'input' + file.name.substring(file.name.lastIndexOf('.'));
-      outputName = 'output.' + format.toLowerCase();
-      
-      await ffmpeg.writeFile(inputName, await fetchFile(file));
-      
-      let acodec = 'libmp3lame';
-      if (format === 'WAV') acodec = 'pcm_s16le';
-      if (format === 'AAC') acodec = 'aac';
-      if (format === 'OGG') acodec = 'libvorbis';
-      
-      const args = ["-i", inputName, "-acodec", acodec];
-      if (format !== 'WAV') {
-        args.push("-b:a", `${quality}k`);
-      }
-      args.push(outputName);
-      
-      const exitCode = await ffmpeg.exec(args);
-      if (exitCode !== 0) throw new Error("Conversion failed");
+      const blob = await convertMediaAudio(file, format, Number(quality),
+        (percent) => setProgress(previous => Math.max(previous ?? 0, percent)),
+        () => setMode('processing'));
       setMode('finalizing');
-      
-      const data = (await ffmpeg.readFile(outputName)) as Uint8Array;
-      
-      const mimeTypes: Record<Format, string> = { MP3: 'audio/mpeg', WAV: 'audio/wav', AAC: 'audio/aac', OGG: 'audio/ogg' };
-      const blob = new Blob([data.buffer as ArrayBuffer], { type: mimeTypes[format] });
-      const url = URL.createObjectURL(blob);
-      
       setOutSize(blob.size);
-      setOutUrl(url);
+      setOutUrl(URL.createObjectURL(blob));
       setMode('success');
-      
-    } catch (err) {
-      console.error(err);
+    } catch (error) {
+      setConversionError(error instanceof Error ? error.message : "The conversion failed. Please try again.");
       setMode('error');
-    } finally {
-      ffmpeg.off("progress", onProgress);
-      if (ffmpeg.loaded) {
-        await Promise.allSettled([inputName, outputName].filter((value): value is string => !!value).map((name) => ffmpeg.deleteFile(name)));
-      }
     }
   };
   
@@ -254,7 +205,7 @@ export function AudioConvertTool() {
                     <div className="flex gap-2.5 items-start border border-[#111111] rounded-sm p-3 bg-[#FAFAFA]">
                       <AlertCircle className="w-[18px] h-[18px] text-[#111111] flex-none mt-[1px]" strokeWidth={2} />
                       <div className="text-[13px] leading-[1.45] text-[#111111]">
-                        Conversion failed - the track couldn't be decoded. Your file never left the device.
+                        {conversionError || "Conversion failed. Please try another file."} Your file never left the device.
                       </div>
                     </div>
                     <button 
@@ -284,7 +235,7 @@ export function AudioConvertTool() {
               {privacyOpen && (
                 <div className="px-4 pb-[15px] pt-0.5 border-t border-[#111111] bg-[#FAFAFA]">
                   <p className="m-0 mt-3 text-[13px] leading-[1.6] text-[#111111]/75">
-                    Yes. The file is decoded and re-encoded by WebAssembly running inside this browser tab. It is never uploaded, never stored, and never seen by us - there is no server in the loop. Turn off your Wi-Fi and it still works.
+                    Yes. The file is decoded and re-encoded by WebAssembly running inside this browser tab. It is never uploaded, never stored, and never seen by us - there is no server in the loop. The converter engine is loaded from this site before processing begins.
                   </p>
                 </div>
               )}

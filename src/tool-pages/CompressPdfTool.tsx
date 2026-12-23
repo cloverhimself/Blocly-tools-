@@ -64,7 +64,7 @@ export function CompressPdfTool() {
       const pdfjs = await getPdfjs();
       const { PDFDocument } = await import("pdf-lib");
       const { scale, quality } = LEVELS[level];
-      const doc = await pdfjs.getDocument({ data: buffer.slice(0) }).promise;
+      const doc = await pdfjs.getDocument({ data: buffer.slice(0), isEvalSupported:false, useWasm:false, enableXfa:false }).promise;
       setStep(1);
       const out = await PDFDocument.create();
 
