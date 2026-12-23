@@ -20,7 +20,6 @@ function browserOnlyPage(loader: () => Promise<any>, key: string): ComponentType
 
 const toolComponents = {
   "media-downloader": lazy(() => import("../tool-pages/MediaDownloaderTool").then(m => ({default: () => <m.MediaDownloaderTool platform="Media" />}))),
-  "youtube-downloader": lazy(() => import("../tool-pages/MediaDownloaderTool").then(m => ({default: () => <m.MediaDownloaderTool platform="YouTube" />}))),
   "instagram-downloader": lazy(() => import("../tool-pages/MediaDownloaderTool").then(m => ({default: () => <m.MediaDownloaderTool platform="Instagram" />}))),
   "tiktok-downloader": lazy(() => import("../tool-pages/MediaDownloaderTool").then(m => ({default: () => <m.MediaDownloaderTool platform="TikTok" />}))),
   "twitter-downloader": lazy(() => import("../tool-pages/MediaDownloaderTool").then(m => ({default: () => <m.MediaDownloaderTool platform="X" />}))),
