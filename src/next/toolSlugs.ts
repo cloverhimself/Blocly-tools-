@@ -3,6 +3,13 @@ export const toolComponentSlugs = [
   "case-converter",
   "unit-converter",
   "video-to-audio",
+  "media-downloader",
+  "youtube-downloader",
+  "instagram-downloader",
+  "tiktok-downloader",
+  "twitter-downloader",
+  "facebook-downloader",
+
   "audio-convert",
   "base64",
   "fancy-font",

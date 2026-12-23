@@ -31,10 +31,12 @@ export function CompressAudioUI({ runTool, isLoading, data, error, reset }: Comp
 
   // When error or data changes, reset progress
   useEffect(() => {
-    if (data || error) {
+    if (data) {
       setProgress(100);
     }
   }, [data, error]);
+
+  useEffect(() => () => { if (data?.fileUrl) URL.revokeObjectURL(data.fileUrl); }, [data?.fileUrl]);
 
   const handleFile = (selectedFile: File) => {
     reset();
@@ -91,7 +93,7 @@ export function CompressAudioUI({ runTool, isLoading, data, error, reset }: Comp
             fileName={file?.name} 
             fileMeta={file ? `${formatBytes(file.size)} - ${fileExt}` : undefined} 
             onFileSelect={handleFile}
-            onReset={handleReset}
+            onReset={isLoading ? undefined : handleReset}
             accept="audio/*"
             label="Drop an audio file here, or"
             acceptedTypesLabel="MP3, WAV, AAC, FLAC, OGG"

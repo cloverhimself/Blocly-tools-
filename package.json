@@ -7,15 +7,16 @@
     "node": "22.x"
   },
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build --webpack && node scripts/write-offline-manifest.mjs",
+    "dev": "node scripts/copy-runtime-assets.mjs && next dev --webpack",
+    "build": "node scripts/copy-runtime-assets.mjs && next build --webpack && node scripts/write-offline-manifest.mjs",
     "start": "next start",
-    "preview": "next dev --webpack",
+    "preview": "node scripts/copy-runtime-assets.mjs && next dev --webpack",
     "lint": "next typegen --webpack && tsc --noEmit"
   },
   "dependencies": {
     "@faker-js/faker": "^10.4.0",
-    "@ffmpeg/ffmpeg": "^0.12.15",
+    "@ffmpeg/core": "0.12.6",
+    "@ffmpeg/ffmpeg": "0.12.15",
     "@ffmpeg/util": "^0.12.2",
     "@google/genai": "^2.4.0",
     "@supabase/supabase-js": "^2.108.2",
@@ -43,6 +44,7 @@
     "next": "~16.4.6",
     "pdf-lib": "^1.17.1",
     "pdf-parse": "^2.4.5",
+    "pdfjs-dist": "5.4.296",
     "piscina": "^5.2.0",
     "qrcode.react": "^4.2.0",
     "react": "^19.0.1",

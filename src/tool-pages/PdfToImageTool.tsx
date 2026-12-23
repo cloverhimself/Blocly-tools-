@@ -46,7 +46,7 @@ export function PdfToImageTool() {
     setError(null);
     try {
       const pdfjs = await getPdfjs();
-      const doc = await pdfjs.getDocument({ data: buffer.slice(0) }).promise;
+      const doc = await pdfjs.getDocument({ data: buffer.slice(0), isEvalSupported:false, useWasm:false, enableXfa:false }).promise;
       setStep(1);
       const base = (fileName || "document").replace(/\.pdf$/i, "");
       const ext = format === "png" ? "png" : "jpg";

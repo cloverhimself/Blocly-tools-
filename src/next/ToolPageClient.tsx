@@ -19,6 +19,13 @@ function browserOnlyPage(loader: () => Promise<any>, key: string): ComponentType
 }
 
 const toolComponents = {
+  "media-downloader": lazy(() => import("../tool-pages/MediaDownloaderTool").then(m => ({default: () => <m.MediaDownloaderTool platform="Media" />}))),
+  "youtube-downloader": lazy(() => import("../tool-pages/MediaDownloaderTool").then(m => ({default: () => <m.MediaDownloaderTool platform="YouTube" />}))),
+  "instagram-downloader": lazy(() => import("../tool-pages/MediaDownloaderTool").then(m => ({default: () => <m.MediaDownloaderTool platform="Instagram" />}))),
+  "tiktok-downloader": lazy(() => import("../tool-pages/MediaDownloaderTool").then(m => ({default: () => <m.MediaDownloaderTool platform="TikTok" />}))),
+  "twitter-downloader": lazy(() => import("../tool-pages/MediaDownloaderTool").then(m => ({default: () => <m.MediaDownloaderTool platform="X" />}))),
+  "facebook-downloader": lazy(() => import("../tool-pages/MediaDownloaderTool").then(m => ({default: () => <m.MediaDownloaderTool platform="Facebook" />}))),
+
   "word-counter": page(() => import("../tool-pages/WordCounterTool"), "WordCounterTool"),
   "case-converter": page(() => import("../tool-pages/CaseConverterTool"), "CaseConverterTool"),
   "unit-converter": page(() => import("../tool-pages/UnitConverterTool"), "UnitConverterTool"),

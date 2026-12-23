@@ -7,7 +7,7 @@ let _pdfjs: any;
 export async function getPdfjs() {
   if (_pdfjs) return _pdfjs;
   const pdfjs = await import("pdfjs-dist");
-  pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+  pdfjs.GlobalWorkerOptions.workerSrc = new URL("/runtime-assets/pdfjs-5.4.296/pdf.worker.min.mjs", window.location.origin).href;
   _pdfjs = pdfjs;
   return pdfjs;
 }
@@ -52,7 +52,9 @@ export function parseRanges(input: string, max: number): number[] {
       let a = parseInt(m[1], 10);
       let b = parseInt(m[2], 10);
       if (a > b) [a, b] = [b, a];
-      for (let i = a; i <= b; i++) if (i >= 1 && i <= max) out.add(i);
+      a=Math.max(1,a); b=Math.min(max,b);
+      if (!Number.isSafeInteger(a) || !Number.isSafeInteger(b)) continue;
+      for (let i = a; i <= b; i++) out.add(i);
     } else if (/^\d+$/.test(p)) {
       const n = parseInt(p, 10);
       if (n >= 1 && n <= max) out.add(n);

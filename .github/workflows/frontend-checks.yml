@@ -1,0 +1,24 @@
+name: Frontend checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - name: Verify converter runtime assets
+        run: |
+          test -s public/runtime-assets/ffmpeg-core.wasm || find public/runtime-assets -name ffmpeg-core.wasm -size +1M | grep -q .
+          find public/runtime-assets -name pdf.worker.min.mjs -size +1k | grep -q .

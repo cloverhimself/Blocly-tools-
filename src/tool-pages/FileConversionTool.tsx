@@ -27,10 +27,10 @@ export function FileConversionTool({ title, type }: { title: string; type: keyof
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   const [step, setStep] = useState(0);
   const [uploadPercent, setUploadPercent] = useState<number>();
-  const [targetFormat, setTargetFormat] = useState<"docx" | "doc">("docx");
+
   const request = useRef<XMLHttpRequest | null>(null);
   const objectUrl = useRef<string | null>(null);
-  const extension = type === "pdf-word" ? targetFormat : format.output;
+  const extension = format.output;
 
   useEffect(() => () => {
     const xhr = request.current;
@@ -50,10 +50,14 @@ export function FileConversionTool({ title, type }: { title: string; type: keyof
     setError("");
     setFile(next);
     setStatus(next ? "selected" : "empty");
+    if (next && (!next.size || next.size > 10 * 1024 * 1024)) {
+      setError("Choose a nonempty file smaller than 10 MB."); setStatus("error");
+    }
   }
 
   function convert() {
     if (!file || request.current) return;
+    if (!file.size || file.size > 10 * 1024 * 1024) { setError("Choose a nonempty file smaller than 10 MB."); return; }
     clearDownload();
     setError("");
     setStep(0);
@@ -62,7 +66,7 @@ export function FileConversionTool({ title, type }: { title: string; type: keyof
 
     const formData = new FormData();
     formData.append("file", file);
-    if (type === "pdf-word") formData.append("targetFormat", targetFormat);
+    if (type === "pdf-word") formData.append("targetFormat", "docx");
     const xhr = new XMLHttpRequest();
     request.current = xhr;
     const active = () => request.current === xhr;
@@ -96,7 +100,7 @@ export function FileConversionTool({ title, type }: { title: string; type: keyof
     xhr.addEventListener("error", () => fail("Couldn’t reach the converter. Check your internet connection and try again."));
     xhr.addEventListener("timeout", () => fail("The converter took too long. Try again with a smaller file."));
     try {
-      xhr.open("POST", `/api/v1/convert/${type}`);
+      xhr.open("POST", `https://btools-document-converter.pxxlspace.cv/api/v1/convert/${type}`);
       xhr.timeout = 120_000;
       xhr.responseType = "blob";
       xhr.send(formData);
@@ -106,7 +110,7 @@ export function FileConversionTool({ title, type }: { title: string; type: keyof
   }
 
   return (
-    <ToolLayout title={title} description="This tool sends your file to the online converter and needs an internet connection." category="File Conversion">
+    <ToolLayout title={title} description="This tool sends your file to the BTools online converter over HTTPS. A maximum of 10 MB is supported; temporary files are removed after conversion." category="File Conversion">
       <div className="grid gap-5">
         <Dropzone state={!file ? "empty" : status === "success" ? "done" : "file"} fileName={file?.name}
           onFileSelect={(next) => select(next)} onReset={status !== "converting" ? () => select(null) : undefined}
@@ -116,15 +120,9 @@ export function FileConversionTool({ title, type }: { title: string; type: keyof
         {(status === "selected" || status === "error") && (
           <div className="grid gap-4 rounded-2xl border border-[#D6E2F1] bg-white p-4 sm:p-5">
             {error && <p role="alert" className="rounded-xl border border-[#F2BBBB] bg-[#FFF2F2] p-4 text-[#8E2424]">{error}</p>}
-            {type === "pdf-word" && <label className="grid max-w-sm gap-2 font-semibold text-[#12233A]">
-              Word file format
-              <select value={targetFormat} onChange={(event) => setTargetFormat(event.target.value === "doc" ? "doc" : "docx")}
-                className="min-h-12 rounded-xl border border-[#A9BFD9] px-3 font-normal">
-                <option value="docx">.docx (recommended)</option>
-                <option value="doc">.doc (older versions of Word)</option>
-              </select>
-            </label>}
-            <button type="button" onClick={convert} className={primary}>{status === "error" ? "Try conversion again" : format.intent}</button>
+            {type === "pdf-word" && <p className="text-sm text-[#445A74]">Exports editable DOCX text from selectable PDF text. Scanned documents, images and complex layouts are not preserved.</p>}
+            {type === "excel-csv" && <p className="text-sm text-[#445A74]">Exports the first worksheet only, as UTF-8 CSV.</p>}
+            <button type="button" onClick={convert} disabled={!file?.size || file.size > 10 * 1024 * 1024} className={primary + " disabled:opacity-50 disabled:cursor-not-allowed"}>{status === "error" ? "Try conversion again" : format.intent}</button>
           </div>
         )}
 
