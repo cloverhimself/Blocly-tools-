@@ -4,12 +4,11 @@ import { ToolLayout } from "../components/ToolLayout";
 
 const api = "https://btools-downloader-backend.pxxl.pro";
 const platforms = {
-  YouTube: ["youtube.com","youtu.be"],
   Instagram: ["instagram.com"],
   TikTok: ["tiktok.com"],
   X: ["x.com","twitter.com"],
   Facebook: ["facebook.com","fb.watch"],
-  Media: ["youtube.com","youtu.be","instagram.com","tiktok.com","x.com","twitter.com","facebook.com","fb.watch","linkedin.com","lnkd.in","snapchat.com","pinterest.com","vimeo.com","twitch.tv","discord.com","bilibili.com","rumble.com","kick.com"]
+  Media: ["instagram.com","tiktok.com","x.com","twitter.com","facebook.com","fb.watch","linkedin.com","lnkd.in","snapchat.com","pinterest.com","vimeo.com","twitch.tv","discord.com","bilibili.com","rumble.com","kick.com"]
 } as const;
 export type MediaPlatform=keyof typeof platforms;
 type Format={ format_id:string; label:string; ext:string; };
@@ -121,7 +120,7 @@ export function MediaDownloaderTool({platform}:{platform:MediaPlatform}){
     <section className="max-w-3xl mx-auto space-y-5">
       <div role="status" className="rounded-xl border border-[#C8DBF4] bg-[#EFF6FF] p-4 text-sm text-[#24364B]">
         <p className="font-semibold">{ready?"Downloader available":availability==="checking"?"Checking downloader availability…":"Not available yet"}</p>
-        <p className="mt-1">{ready?"Paste a supported public link to view available file formats.":"The backend is hosted, but downloading is temporarily disabled while its security and network isolation are being verified."}</p>
+        <p className="mt-1">{ready?(platform==="Media"?"Paste a public media link from Instagram, TikTok, X, Facebook, or another supported site to view available formats.":"Paste a supported public link to view available file formats."):"The backend is hosted, but downloading is temporarily disabled while its security and network isolation are being verified."}</p>
         <button type="button" onClick={check} disabled={availability==="checking"||busy} className="mt-3 inline-flex items-center gap-2 text-[#1555B3] font-semibold disabled:opacity-50"><RefreshCw size={15}/> Check availability</button>
       </div>
       <div className="rounded-2xl border border-[#D6E2F1] bg-white p-5 grid gap-4">
